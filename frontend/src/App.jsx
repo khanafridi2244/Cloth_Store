@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Catalog from "./pages/Catalog";
+import ProductColors from "./pages/ProductColors";
 import ProductDetail from "./pages/ProductDetail";
 import Contact from "./pages/Contact";
 import AdminLogin from "./pages/AdminLogin";
@@ -15,7 +16,6 @@ function App() {
   return (
     <AuthProvider>
       <Routes>
-        {/* Admin routes — no Navbar/Footer */}
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route
           path="/admin/dashboard"
@@ -33,8 +33,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
-        {/* Public routes — with Navbar/Footer */}
         <Route
           path="/*"
           element={
@@ -44,7 +42,8 @@ function App() {
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/catalog" element={<Catalog />} />
-                  <Route path="/product/:id" element={<ProductDetail />} />
+                  <Route path="/colors/:id" element={<ProductColors />} />
+                  <Route path="/product/:id/color/:colorIndex" element={<ProductDetail />} />
                   <Route path="/contact" element={<Contact />} />
                 </Routes>
               </main>
