@@ -1,7 +1,70 @@
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
+/* Light mode variables */
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #f9f9f9;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b7280;
+  --border: #e5e7eb;
+  --card-bg: #ffffff;
+  --nav-bg: #ffffff;
+  --footer-bg: #ffffff;
+}
+
+/* Dark mode variables */
+.dark {
+  --bg: #111111;
+  --bg-secondary: #1a1a1a;
+  --text-primary: #f5f5f5;
+  --text-secondary: #9ca3af;
+  --border: #374151;
+  --card-bg: #1f1f1f;
+  --nav-bg: #111111;
+  --footer-bg: #111111;
+}
+
+/* Apply variables globally */
 body {
-  background-color: #ffffff;
-  color: #1a1a1a;
-  font-family: sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+nav {
+  background-color: var(--nav-bg);
+  border-color: var(--border);
+}
+
+footer {
+  background-color: var(--footer-bg);
+  border-color: var(--border);
+}
+
+.card {
+  background-color: var(--card-bg);
+}
+
+p, span, li, td, th {
+  color: var(--text-secondary);
+}
+
+h1, h2, h3, h4 {
+  color: var(--text-primary);
+}
+
+input, textarea, select {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+table {
+  background-color: var(--bg-secondary);
+}
+
+tr {
+  border-color: var(--border);
 }
