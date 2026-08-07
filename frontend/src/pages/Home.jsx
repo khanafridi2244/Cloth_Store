@@ -96,7 +96,7 @@ function Home() {
        {/* About Section */}
        <AboutSection />
 
-       <BrandsSection />
+         <BrandsSection />
     </div>
   );
 }
