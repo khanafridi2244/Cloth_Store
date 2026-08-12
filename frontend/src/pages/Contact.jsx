@@ -3,7 +3,7 @@ function Contact() {
     <div className="px-6 py-8 max-w-3xl mx-auto">
       <h1 className="text-2xl font-bold mb-4">Visit Us</h1>
       <p className="text-gray-700">Zangali Bazar</p>
-      <p className="text-gray-700 mt-2">WhatsApp: +92 312 7577482</p>
+      <p className="text-gray-700 mt-2">WhatsApp: +92 312 0077482</p>
 
       <div className="mt-6 aspect-video w-full">
         <iframe

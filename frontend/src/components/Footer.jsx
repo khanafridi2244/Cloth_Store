@@ -31,7 +31,7 @@ function Footer() {
           <h4 className="font-semibold mb-3 uppercase text-sm tracking-wide">Follow Us</h4>
           <div className="flex gap-4 text-gray-500 text-xl">
             <a href="#" className="hover:text-black">f</a>
-            <a href="https://wa.me/923127577482" target="_blank" rel="noreferrer" className="hover:text-black">W</a>
+            <a href="https://wa.me/923120077482" target="_blank" rel="noreferrer" className="hover:text-black">W</a>
           </div>
           <p className="text-sm text-gray-500 mt-4">Zangali Nehar, Kohat Road, Peshawar</p>
         </div>
