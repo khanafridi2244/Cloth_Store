@@ -9,7 +9,8 @@ A full-stack catalog website for **Brothers Clothes**, a premium unstitched fabr
 ## Screenshots
 
 ### Home Page — Hero Banner
-![Home Page](screenshot-home.jpg)
+<img width="1871" height="717" alt="1" src="https://github.com/user-attachments/assets/ffd692af-7044-4d60-931b-ac01db6a7ce7" />
+
 
 ### New Arrivals
 ![New Arrivals](screenshot-new-arrivals.jpg)
