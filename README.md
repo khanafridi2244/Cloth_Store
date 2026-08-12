@@ -13,31 +13,40 @@ A full-stack catalog website for **Brothers Clothes**, a premium unstitched fabr
 
 
 ### New Arrivals
-![New Arrivals](screenshot-new-arrivals.jpg)
+<img width="1773" height="912" alt="2" src="https://github.com/user-attachments/assets/ebda2983-7641-4d55-b195-967b0cec3b52" />
+
 
 ### Men Collection
-![Men Collection](screenshot-men.jpg)
+<img width="1695" height="646" alt="7" src="https://github.com/user-attachments/assets/e696f5de-eaaa-4f31-ad83-8f9cfb49934f" />
+
 
 ### Women Collection
-![Women Collection](screenshot-women.jpg)
+<img width="1750" height="588" alt="8" src="https://github.com/user-attachments/assets/fbe19066-3f65-46e1-9244-102d374114ef" />
+
 
 ### Product Colors Page
-![Product Colors](screenshot-colors.jpg)
+<img width="1773" height="580" alt="3" src="https://github.com/user-attachments/assets/96cde4b0-4a1a-4c65-ae7f-ed00c1892d48" />
 
 ### Product Detail Page
-![Product Detail](screenshot-detail.jpg)
+<img width="1350" height="798" alt="4" src="https://github.com/user-attachments/assets/b0bd3f67-9964-4f23-b05c-88223480fd38" />
+
 
 ### Brands We Carry
-![Brands We Carry](screenshot-brands.jpg)
+<img width="1585" height="320" alt="6" src="https://github.com/user-attachments/assets/0cb3381a-85e2-40de-9766-5bca25227177" />
+
 
 ### About Us
-![About Us](screenshot-about.jpg)
+<img width="1628" height="680" alt="5" src="https://github.com/user-attachments/assets/c11a21c5-2fd2-4caa-83a8-1d58ff15bd8e" />
+
+
 
 ### Contact Page
-![Contact Page](screenshot-contact.jpg)
+<img width="1851" height="857" alt="9" src="https://github.com/user-attachments/assets/798f32ce-7049-421f-b4df-fe57ada36c48" />
 
 ### Footer
-![Footer](screenshot-footer.jpg)
+<img width="1903" height="401" alt="00" src="https://github.com/user-attachments/assets/14493328-0b9f-444e-a5a8-6012fe8e93ed" />
+
+
 
 ---
 
