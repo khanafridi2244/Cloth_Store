@@ -1,70 +1,65 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
+@layer base {
+  :root {
+    --color-ivory: #FAF7F2;
+    --color-white: #FFFFFF;
+    --color-beige: #EFE9DF;
+    --color-beige-dark: #E2D7C7;
+    --color-brown: #2C1E16;
+    --color-brown-mid: #4A3528;
+    --color-taupe: #6E5D53;
+    --color-gold: #B8860B;
+    --color-gold-light: #D4AF37;
+    --color-border: #E6DDD0;
+  }
 
-/* Light mode variables */
-:root {
-  --bg: #ffffff;
-  --bg-secondary: #f9f9f9;
-  --text-primary: #1a1a1a;
-  --text-secondary: #6b7280;
-  --border: #e5e7eb;
-  --card-bg: #ffffff;
-  --nav-bg: #ffffff;
-  --footer-bg: #ffffff;
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--color-ivory);
+    color: var(--color-brown);
+  }
+
+  h1, h2, h3, h4, .font-serif-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
 }
 
-/* Dark mode variables */
-.dark {
-  --bg: #111111;
-  --bg-secondary: #1a1a1a;
-  --text-primary: #f5f5f5;
-  --text-secondary: #9ca3af;
-  --border: #374151;
-  --card-bg: #1f1f1f;
-  --nav-bg: #111111;
-  --footer-bg: #111111;
+.bg-ivory {
+  background-color: #FAF7F2;
+}
+.bg-beige {
+  background-color: #EFE9DF;
+}
+.bg-brown {
+  background-color: #2C1E16;
+}
+.text-brown {
+  color: #2C1E16;
+}
+.text-taupe {
+  color: #6E5D53;
+}
+.text-gold {
+  color: #B8860B;
+}
+.border-sand {
+  border-color: #E6DDD0;
 }
 
-/* Apply variables globally */
-body {
-  background-color: var(--bg);
-  color: var(--text-primary);
-  transition: background-color 0.3s, color 0.3s;
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
-
-nav {
-  background-color: var(--nav-bg);
-  border-color: var(--border);
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
 }
-
-footer {
-  background-color: var(--footer-bg);
-  border-color: var(--border);
+::-webkit-scrollbar-thumb {
+  background: #D5C8B8;
+  border-radius: 4px;
 }
-
-.card {
-  background-color: var(--card-bg);
-}
-
-p, span, li, td, th {
-  color: var(--text-secondary);
-}
-
-h1, h2, h3, h4 {
-  color: var(--text-primary);
-}
-
-input, textarea, select {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  border-color: var(--border);
-}
-
-table {
-  background-color: var(--bg-secondary);
-}
-
-tr {
-  border-color: var(--border);
+::-webkit-scrollbar-thumb:hover {
+  background: #B8860B;
 }
