@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
     address: "Plot 14-B, Tariq Road Cloth Market, PECHS Block 2, Karachi, Pakistan",
     phone: "+92 21 3453 8890",
     whatsapp: "+92 300 824 5590",
-    email: "care@zariandloom.pk",
+    email: "care@brotherfabrics.pk",
     hours: "Mon – Sat: 10:00 AM – 9:30 PM",
     googleMapsEmbedUrl: "",
   });
@@ -31,11 +31,11 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full bg-[#FFFFFF] border border-[#C9A45C] flex items-center justify-center font-serif-display text-lg font-bold text-[#382920]">
-                Z&amp;L
+                BF
               </div>
               <div>
                 <h3 className="font-serif-display text-2xl font-semibold text-[#382920]">
-                  Zari &amp; Loom
+                  Brother Fabrics
                 </h3>
                 <p className="text-[10px] uppercase tracking-[0.24em] text-[#B58938] font-semibold">
                   Heritage Textile Atelier
@@ -84,12 +84,12 @@ export const Footer: React.FC = () => {
               Fabric Chapters
             </h4>
             <ul className="space-y-2.5 text-sm text-[#5C493C]">
-              <li><Link to="/category/cotton-fabrics" className="hover:text-[#B58938] transition-colors">Cotton &amp; Giza Weaves</Link></li>
-              <li><Link to="/category/lawn-fabrics" className="hover:text-[#B58938] transition-colors">Summer &amp; Embroidered Lawn</Link></li>
-              <li><Link to="/category/silk-fabrics" className="hover:text-[#B58938] transition-colors">Pure &amp; Banarsi Silk</Link></li>
-              <li><Link to="/category/chiffon-fabrics" className="hover:text-[#B58938] transition-colors">Crinkle &amp; Pure Chiffon</Link></li>
-              <li><Link to="/category/khaddar-winter-fabrics" className="hover:text-[#B58938] transition-colors">Khaddar &amp; Winter Marina</Link></li>
-              <li><Link to="/category/other-fabrics" className="hover:text-[#B58938] transition-colors">Velvet, Linen, Organza &amp; Denim</Link></li>
+              <li><Link to="/category/cotton" className="hover:text-[#B58938] transition-colors">Cotton &amp; Giza Weaves</Link></li>
+              <li><Link to="/category/lawn" className="hover:text-[#B58938] transition-colors">Summer &amp; Embroidered Lawn</Link></li>
+              <li><Link to="/category/silk" className="hover:text-[#B58938] transition-colors">Pure &amp; Banarsi Silk</Link></li>
+              <li><Link to="/category/chiffon" className="hover:text-[#B58938] transition-colors">Crinkle &amp; Pure Chiffon</Link></li>
+              <li><Link to="/category/khaddar" className="hover:text-[#B58938] transition-colors">Khaddar &amp; Winter Weaves</Link></li>
+              <li><Link to="/category/other-fabrics" className="hover:text-[#B58938] transition-colors">Linen, Velvet, Organza &amp; Georgette</Link></li>
             </ul>
           </div>
 
@@ -135,7 +135,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-12 pt-6 border-t border-[#DFD2BE] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7D6A5B]">
-          <p>&copy; {new Date().getFullYear()} Zari &amp; Loom Textile House. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Brother Fabrics. All rights reserved.</p>
           <p>All prices in Pakistani Rupees (PKR) per meter &bull; Cash on Delivery Nationwide.</p>
         </div>
       </div>

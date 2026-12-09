@@ -57,18 +57,19 @@ export const createOrder = async (req, res) => {
       });
 
       product.stockMeters -= meters;
+      product.salesCount = (product.salesCount || 0) + meters;
       product.popularity += Math.ceil(meters);
       await product.save();
     }
 
     const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
     const totalAmount = subtotal + shippingFee;
-    const orderNumber = `ZL-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+    const orderNumber = `BF-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
 
     const order = await Order.create({
       orderNumber,
       user: req.user?._id || undefined,
-      customerEmail: req.user?.email || customerEmail || "guest@zariandloom.pk",
+      customerEmail: req.user?.email || customerEmail || "guest@brotherfabrics.pk",
       items: verifiedItems,
       shippingAddress,
       paymentMethod: paymentMethod || "Cash on Delivery",

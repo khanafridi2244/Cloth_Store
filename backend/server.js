@@ -18,7 +18,7 @@ app.use(cors());
 app.use(express.json({ limit: "10mb" }));
 
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", message: "Zari & Loom Textile Store API is running" });
+  res.json({ status: "ok", message: "Brother Fabrics Store API is running" });
 });
 
 app.use("/api/auth", authRoutes);

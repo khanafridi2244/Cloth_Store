@@ -79,7 +79,7 @@ export const Login: React.FC = () => {
         </form>
 
         <p className="text-center text-sm text-[#6E5D53]">
-          New to Zari &amp; Loom?{" "}
+          New to Brother Fabrics?{" "}
           <Link to="/register" className="text-[#B8860B] font-semibold hover:underline">
             Create an Account
           </Link>
@@ -118,7 +118,7 @@ export const Register: React.FC = () => {
       <div className="bg-white rounded-2xl border border-[#E6DDD0] p-8 max-w-md w-full space-y-6">
         <div className="text-center">
           <p className="text-xs uppercase tracking-[0.2em] text-[#B8860B] font-semibold">
-            Join Zari &amp; Loom
+            Join Brother Fabrics
           </p>
           <h1 className="font-serif-display text-3xl font-semibold text-[#2C1E16] mt-1">
             Create Customer Account

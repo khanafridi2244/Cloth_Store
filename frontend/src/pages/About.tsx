@@ -16,8 +16,8 @@ export const About: React.FC = () => {
             <span className="italic font-normal text-[#B58938]">Tailored To Your Measure</span>
           </h1>
           <p className="text-base sm:text-lg text-[#5C493C] leading-relaxed">
-            Founded in Karachi&apos;s historic Tariq Road textile district, Zari &amp; Loom Textile
-            House bridges three generations of weaving expertise with modern online convenience.
+            Founded in Karachi&apos;s historic Tariq Road textile district, Brother Fabrics
+            bridges three generations of weaving expertise with modern online convenience.
           </p>
         </div>
       </section>

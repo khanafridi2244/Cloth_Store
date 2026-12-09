@@ -59,7 +59,7 @@ export const ProductDetail: React.FC = () => {
         setSelectedColorIdx(0);
         const firstImg = data.product.images?.[0] || data.product.colors?.[0]?.image || "";
         setActiveImage(firstImg);
-        document.title = `${data.product.name} | Zari & Loom`;
+        document.title = `${data.product.name} | Brother Fabrics`;
       } catch {
         setProduct(null);
       } finally {

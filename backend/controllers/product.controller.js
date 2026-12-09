@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import Product from "../models/Product.model.js";
 import Review from "../models/Review.model.js";
+import Order from "../models/Order.model.js";
 
 const slugify = (text) =>
   text
@@ -54,8 +55,8 @@ export const getProducts = async (req, res) => {
       filter["colors.name"] = new RegExp(color, "i");
     }
     if (featured === "true") filter.isFeatured = true;
-    if (bestSeller === "true") filter.isBestSeller = true;
-    if (newArrival === "true") filter.isNewArrival = true;
+    // Note: newArrival=true automatically sorts by creation date (createdAt: -1)
+    // and bestSeller=true automatically ranks by actual order sales data below.
     if (specialOffer === "true") {
       filter.$or = [{ isSpecialOffer: true }, { discountPercent: { $gt: 0 } }];
     }
@@ -94,6 +95,51 @@ export const getProducts = async (req, res) => {
     const pageNum = Math.max(1, Number(page));
     const limitNum = Math.max(1, Math.min(100, Number(limit)));
     const skip = (pageNum - 1) * limitNum;
+
+    // Automatically calculate Best Sellers using actual sales data from Orders + salesCount
+    if (bestSeller === "true") {
+      const salesAgg = await Order.aggregate([
+        { $match: { status: { $nin: ["Cancelled", "Returned"] } } },
+        { $unwind: "$items" },
+        {
+          $group: {
+            _id: "$items.product",
+            totalMetersSold: { $sum: "$items.meters" },
+            orderCount: { $sum: 1 },
+          },
+        },
+      ]);
+
+      const salesMap = new Map();
+      salesAgg.forEach((row) => {
+        if (row._id) salesMap.set(row._id.toString(), row.totalMetersSold);
+      });
+
+      const allMatching = await Product.find(filter);
+      const ranked = allMatching
+        .map((p) => {
+          const obj = p.toObject();
+          const orderSold = salesMap.get(p._id.toString()) || 0;
+          const totalSold = orderSold + (p.salesCount || 0);
+          return { ...obj, actualSales: totalSold };
+        })
+        .sort((a, b) => {
+          if (b.actualSales !== a.actualSales) return b.actualSales - a.actualSales;
+          return (b.popularity || 0) - (a.popularity || 0);
+        });
+
+      const sliced = ranked.slice(skip, skip + limitNum);
+      return res.json({
+        products: sliced,
+        total: ranked.length,
+        page: pageNum,
+        pages: Math.ceil(ranked.length / limitNum),
+      });
+    }
+
+    if (newArrival === "true") {
+      sortObj = { createdAt: -1 };
+    }
 
     const [products, total] = await Promise.all([
       Product.find(filter).sort(sortObj).skip(skip).limit(limitNum),

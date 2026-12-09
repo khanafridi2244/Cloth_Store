@@ -8,7 +8,7 @@ export const Contact: React.FC = () => {
     address: "Plot 14-B, Tariq Road Cloth Market, PECHS Block 2, Karachi, Pakistan",
     phone: "+92 21 3453 8890",
     whatsapp: "+92 300 824 5590",
-    email: "care@zariandloom.pk",
+    email: "care@brotherfabrics.pk",
     hours: "Mon – Sat: 10:00 AM – 9:30 PM | Sun: 2:00 PM – 8:00 PM",
     googleMapsEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.634!2d67.0583!3d24.8732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e9f!2sTariq%20Road%20Karachi!5e0!3m2!1sen!2spk!4v1700000000000",

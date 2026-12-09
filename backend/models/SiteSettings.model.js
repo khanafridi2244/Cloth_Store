@@ -22,7 +22,7 @@ const offerSchema = new mongoose.Schema({
 
 const siteSettingsSchema = new mongoose.Schema(
   {
-    storeName: { type: String, default: "Zari & Loom Textile House" },
+    storeName: { type: String, default: "Brother Fabrics" },
     tagline: { type: String, default: "Finest Unstitched Pakistani & Imported Fabrics Since 1988" },
     banners: { type: [bannerSchema], default: [] },
     offers: { type: [offerSchema], default: [] },
@@ -33,7 +33,7 @@ const siteSettingsSchema = new mongoose.Schema(
       },
       phone: { type: String, default: "+92 21 3453 8890" },
       whatsapp: { type: String, default: "+92 300 824 5590" },
-      email: { type: String, default: "care@zariandloom.pk" },
+      email: { type: String, default: "care@brotherfabrics.pk" },
       hours: { type: String, default: "Mon – Sat: 10:00 AM – 9:30 PM | Sun: 2:00 PM – 8:00 PM" },
       googleMapsEmbedUrl: {
         type: String,

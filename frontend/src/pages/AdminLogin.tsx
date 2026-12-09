@@ -33,7 +33,7 @@ export const AdminLogin: React.FC = () => {
             <Lock className="w-5 h-5" />
           </div>
           <h1 className="font-serif-display text-2xl font-semibold text-[#2C1E16]">
-            Zari &amp; Loom Admin Portal
+            Brother Fabrics Admin Portal
           </h1>
           <p className="text-xs text-[#6E5D53]">
             Sign in to manage fabrics, inventory, orders, and customers.

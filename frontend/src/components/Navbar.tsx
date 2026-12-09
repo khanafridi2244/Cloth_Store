@@ -76,11 +76,11 @@ export const Navbar: React.FC = () => {
           {/* Editorial Brand Mark */}
           <Link to="/" className="flex items-center gap-3.5 shrink-0 group">
             <div className="w-11 h-11 rounded-full bg-[#F6F1E7] border border-[#C9A45C] flex items-center justify-center font-serif-display text-lg font-bold text-[#382920] group-hover:bg-[#382920] group-hover:text-[#FBF9F5] transition-colors">
-              Z&amp;L
+              BF
             </div>
             <div>
               <span className="font-serif-display text-2xl font-semibold tracking-tight text-[#382920] block leading-none">
-                Zari &amp; Loom
+                Brother Fabrics
               </span>
               <span className="text-[10px] uppercase tracking-[0.26em] text-[#B58938] font-semibold mt-0.5 block">
                 Heritage Textile Atelier

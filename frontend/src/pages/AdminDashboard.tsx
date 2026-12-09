@@ -51,6 +51,7 @@ export const AdminDashboard: React.FC = () => {
 
   // Categories
   const [categories, setCategories] = useState<Category[]>([]);
+  const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
   const [newCatName, setNewCatName] = useState("");
   const [newCatDesc, setNewCatDesc] = useState("");
   const [newCatSubs, setNewCatSubs] = useState("");
@@ -262,14 +263,32 @@ export const AdminDashboard: React.FC = () => {
 
   const handleCreateCategory = async (e: React.FormEvent) => {
     e.preventDefault();
-    await api.post("/categories", {
+    const payload = {
       name: newCatName,
       description: newCatDesc,
       subcategories: newCatSubs.split(",").map((s) => s.trim()).filter(Boolean),
-    });
+    };
+    if (editingCategoryId) {
+      await api.put(`/categories/${editingCategoryId}`, payload);
+      setEditingCategoryId(null);
+    } else {
+      await api.post("/categories", payload);
+    }
     setNewCatName("");
     setNewCatDesc("");
     setNewCatSubs("");
+    await loadAll();
+  };
+
+  const startEditCategory = (cat: Category) => {
+    setEditingCategoryId(cat._id);
+    setNewCatName(cat.name);
+    setNewCatDesc(cat.description);
+    setNewCatSubs(cat.subcategories.map((s) => s.name).join(", "));
+  };
+
+  const handleToggleFeatured = async (p: Product) => {
+    await api.put(`/products/${p._id}`, { isFeatured: !p.isFeatured });
     await loadAll();
   };
 
@@ -318,7 +337,7 @@ export const AdminDashboard: React.FC = () => {
         <div>
           <div className="pb-6 mb-6 border-b border-[#4A3528]">
             <h1 className="font-serif-display text-xl font-semibold text-white">
-              Zari &amp; Loom
+              Brother Fabrics
             </h1>
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37]">
               Owner Dashboard
@@ -518,6 +537,13 @@ export const AdminDashboard: React.FC = () => {
               className="w-full max-w-md px-4 py-2.5 text-sm bg-white border border-[#E6DDD0] rounded-lg"
             />
 
+            <div className="p-3.5 rounded-xl bg-[#EFE9DF] border border-[#DFD2BE] text-xs text-[#2C1E16]">
+              <strong>Automatic Merchandising:</strong> Toggle <em>Featured</em> below to curate
+              Homepage Featured Fabrics. <strong>Best Sellers</strong> are automatically ranked by
+              actual order sales, and <strong>New Arrivals</strong> are automatically sorted by
+              creation date.
+            </div>
+
             <div className="bg-white rounded-xl border border-[#E6DDD0] overflow-x-auto">
               <table className="w-full text-sm text-left">
                 <thead className="bg-[#FAF7F2] text-xs uppercase text-[#6E5D53] border-b border-[#E6DDD0]">
@@ -526,6 +552,7 @@ export const AdminDashboard: React.FC = () => {
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4">Price / Meter</th>
                     <th className="py-3 px-4">Stock</th>
+                    <th className="py-3 px-4">Featured</th>
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -560,6 +587,19 @@ export const AdminDashboard: React.FC = () => {
                         >
                           {p.stockMeters}m
                         </span>
+                      </td>
+                      <td className="py-3 px-4">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleFeatured(p)}
+                          className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                            p.isFeatured
+                              ? "bg-[#B8860B] text-white border-[#B8860B]"
+                              : "bg-[#FAF7F2] text-[#6E5D53] border-[#E6DDD0] hover:border-[#B8860B]"
+                          }`}
+                        >
+                          {p.isFeatured ? "Featured" : "Standard"}
+                        </button>
                       </td>
                       <td className="py-3 px-4 text-right space-x-2">
                         <button
@@ -615,26 +655,53 @@ export const AdminDashboard: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteCategory(cat._id)}
-                    className="p-2 text-[#6E5D53] hover:text-red-600"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => startEditCategory(cat)}
+                      className="p-2 text-[#2C1E16] hover:text-[#B8860B]"
+                      title="Edit Category"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteCategory(cat._id)}
+                      className="p-2 text-[#6E5D53] hover:text-red-600"
+                      title="Delete Category"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
 
             <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E6DDD0] p-6 h-fit">
-              <h3 className="font-serif-display text-xl font-semibold text-[#2C1E16] mb-4">
-                Add New Category
-              </h3>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-serif-display text-xl font-semibold text-[#2C1E16]">
+                  {editingCategoryId ? "Edit Category & Subcategories" : "Add New Category"}
+                </h3>
+                {editingCategoryId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingCategoryId(null);
+                      setNewCatName("");
+                      setNewCatDesc("");
+                      setNewCatSubs("");
+                    }}
+                    className="text-xs text-[#B8860B]"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
               <form onSubmit={handleCreateCategory} className="space-y-3">
                 <input
                   type="text"
                   required
-                  placeholder="Category Name (e.g. Bridal Karandi)"
+                  placeholder="Category Name (e.g. Cotton)"
                   value={newCatName}
                   onChange={(e) => setNewCatName(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E6DDD0] rounded-lg"
@@ -657,7 +724,7 @@ export const AdminDashboard: React.FC = () => {
                   type="submit"
                   className="w-full py-2.5 rounded-full bg-[#2C1E16] text-white text-sm font-semibold"
                 >
-                  Create Category
+                  {editingCategoryId ? "Update Category" : "Create Category"}
                 </button>
               </form>
             </div>
@@ -1244,31 +1311,15 @@ export const AdminDashboard: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap gap-4 text-xs">
-                <label className="flex items-center gap-1.5">
+                <label className="flex items-center gap-1.5 font-medium">
                   <input
                     type="checkbox"
                     checked={pForm.isFeatured}
                     onChange={(e) => setPForm({ ...pForm, isFeatured: e.target.checked })}
                   />
-                  Featured
+                  Featured on Homepage
                 </label>
-                <label className="flex items-center gap-1.5">
-                  <input
-                    type="checkbox"
-                    checked={pForm.isBestSeller}
-                    onChange={(e) => setPForm({ ...pForm, isBestSeller: e.target.checked })}
-                  />
-                  Best Seller
-                </label>
-                <label className="flex items-center gap-1.5">
-                  <input
-                    type="checkbox"
-                    checked={pForm.isNewArrival}
-                    onChange={(e) => setPForm({ ...pForm, isNewArrival: e.target.checked })}
-                  />
-                  New Arrival
-                </label>
-                <label className="flex items-center gap-1.5">
+                <label className="flex items-center gap-1.5 font-medium">
                   <input
                     type="checkbox"
                     checked={pForm.isSpecialOffer}

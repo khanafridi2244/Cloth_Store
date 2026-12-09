@@ -23,7 +23,7 @@ const DRAPE_GUIDES = [
     fabrics: "Egyptian Cotton, Premium Cotton, Linen, Jacquard, Denim",
     meterage: "4.5m – 5m for Shalwar Kameez • 2.5m for Shirt",
     desc: "Structured, breathable weaves with natural body—engineered for sharp collars, executive kurtas, and summer suiting.",
-    link: "/category/cotton-fabrics",
+    link: "/category/cotton",
     image: "/images/fabrics/cotton-ivory.jpg",
   },
   {
@@ -32,7 +32,7 @@ const DRAPE_GUIDES = [
     fabrics: "Printed Lawn, Embroidered Lawn, Pure Chiffon, Organza, Georgette",
     meterage: "3m for Kameez • 2.5m for Dupatta",
     desc: "Featherlight, cool-touch summer lawns and translucent chiffon drapes that move effortlessly in warm Pakistani weather.",
-    link: "/category/lawn-fabrics",
+    link: "/category/lawn",
     image: "/images/fabrics/lawn-printed.jpg",
   },
   {
@@ -41,7 +41,7 @@ const DRAPE_GUIDES = [
     fabrics: "Raw Silk, Banarsi Silk, Pure Silk, Korean Silk",
     meterage: "4m for Formal Suit • 2.5m for Bridal Dupatta",
     desc: "Rich mulberry silk and metallic zari brocades curated for weddings, formal evenings, and heirloom trousseaus.",
-    link: "/category/silk-fabrics",
+    link: "/category/silk",
     image: "/images/fabrics/raw-silk.jpg",
   },
   {
@@ -50,7 +50,7 @@ const DRAPE_GUIDES = [
     fabrics: "Cotton Khaddar, Marina Winter Fabric, Micro-Silk Velvet",
     meterage: "4.5m for Winter Suit • 2.5m for Shawl",
     desc: "Hand-spun winter khaddar, brushed marina, and dense 9000-grade velvet designed to retain warmth with refined drape.",
-    link: "/category/khaddar-winter-fabrics",
+    link: "/category/khaddar",
     image: "/images/fabrics/khaddar.jpg",
   },
 ];
@@ -141,7 +141,7 @@ export const Home: React.FC = () => {
                   <ArrowRight className="w-4 h-4 text-[#C9A45C]" />
                 </Link>
                 <Link
-                  to="/category/silk-fabrics"
+                  to="/category/silk"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border border-[#DFD2BE] hover:border-[#B58938] text-[#382920] text-sm font-semibold transition-colors"
                 >
                   Bridal &amp; Silk Edit
@@ -510,7 +510,7 @@ export const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-[11px] uppercase tracking-[0.26em] text-[#B58938] font-semibold">
-              The Zari &amp; Loom Promise
+              The Brother Fabrics Promise
             </p>
             <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#382920] mt-1">
               Why Discerning Tailors Choose Us
