@@ -1,17 +1,19 @@
 import express from "express";
-import { loginAdmin } from "../controllers/admin.controller.js";
-import { protect } from "../middlewares/auth.middleware.js";
-import upload from "../middlewares/upload.middleware.js";
+import {
+  loginAdmin,
+  getDashboardStats,
+  getCustomers,
+  getCustomerOrders,
+  toggleCustomerStatus,
+} from "../controllers/admin.controller.js";
+import { protectAdmin } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 
 router.post("/login", loginAdmin);
-router.get("/me", protect, (req, res) => res.json(req.admin));
-
-// Single image upload helper — used by the admin form
-router.post("/upload", protect, upload.single("images"), (req, res) => {
-  if (!req.file) return res.status(400).json({ message: "No file uploaded" });
-  res.json({ url: req.file.path });
-});
+router.get("/dashboard", protectAdmin, getDashboardStats);
+router.get("/customers", protectAdmin, getCustomers);
+router.get("/customers/:id/orders", protectAdmin, getCustomerOrders);
+router.patch("/customers/:id/toggle", protectAdmin, toggleCustomerStatus);
 
 export default router;
