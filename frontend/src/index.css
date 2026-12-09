@@ -2,50 +2,69 @@
 
 @layer base {
   :root {
-    --color-ivory: #FAF7F2;
-    --color-white: #FFFFFF;
-    --color-beige: #EFE9DF;
-    --color-beige-dark: #E2D7C7;
-    --color-brown: #2C1E16;
-    --color-brown-mid: #4A3528;
-    --color-taupe: #6E5D53;
-    --color-gold: #B8860B;
-    --color-gold-light: #D4AF37;
-    --color-border: #E6DDD0;
+    --color-ivory: #FBF9F5;
+    --color-cream: #F6F1E7;
+    --color-beige: #EDE4D5;
+    --color-beige-deep: #DFD2BE;
+    --color-brown-ink: #382920;
+    --color-brown-soft: #5C493C;
+    --color-taupe: #7D6A5B;
+    --color-gold: #B58938;
+    --color-gold-soft: #C9A45C;
+    --color-border: #E5DAC9;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--color-ivory);
-    color: var(--color-brown);
+    color: var(--color-brown-ink);
   }
 
   h1, h2, h3, h4, .font-serif-display {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.01em;
   }
 }
 
-.bg-ivory {
-  background-color: #FAF7F2;
+/* Subtle editorial weave paper texture */
+.atelier-surface {
+  background-color: #FBF9F5;
+  background-image: radial-gradient(rgba(181, 137, 56, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
 }
-.bg-beige {
-  background-color: #EFE9DF;
+
+.atelier-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5DAC9;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
 }
-.bg-brown {
-  background-color: #2C1E16;
+
+.atelier-card:hover {
+  border-color: #C9A45C;
+  box-shadow: 0 18px 40px -18px rgba(56, 41, 32, 0.14);
 }
-.text-brown {
-  color: #2C1E16;
+
+/* Marquee / craft ribbon animation */
+@keyframes loom-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
-.text-taupe {
-  color: #6E5D53;
+
+.animate-loom-scroll {
+  display: flex;
+  width: max-content;
+  animation: loom-scroll 34s linear infinite;
 }
-.text-gold {
-  color: #B8860B;
-}
-.border-sand {
-  border-color: #E6DDD0;
+
+.animate-loom-scroll:hover {
+  animation-play-state: paused;
 }
 
 /* Subtle luxury scrollbar */
@@ -54,12 +73,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF7F2;
+  background: #FBF9F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D5C8B8;
+  background: #DFD2BE;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8860B;
+  background: #B58938;
 }

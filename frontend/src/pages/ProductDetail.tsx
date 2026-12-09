@@ -12,6 +12,7 @@ import {
   Sparkles,
   Minus,
   Plus,
+  Scissors,
 } from "lucide-react";
 import api from "../api/client";
 import type { Product, Review } from "../types";
@@ -36,7 +37,6 @@ export const ProductDetail: React.FC = () => {
   const [meters, setMeters] = useState<number>(3);
   const [addedBanner, setAddedBanner] = useState(false);
 
-  // Review form
   const [revRating, setRevRating] = useState(5);
   const [revComment, setRevComment] = useState("");
   const [revName, setRevName] = useState(user?.name || "");
@@ -74,11 +74,11 @@ export const ProductDetail: React.FC = () => {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 gap-10">
-          <div className="aspect-[4/3] bg-[#EFE9DF] rounded-2xl animate-pulse" />
+          <div className="aspect-[4/3] bg-[#F2ECE1] rounded-3xl animate-pulse" />
           <div className="space-y-4">
-            <div className="h-8 w-2/3 bg-[#EFE9DF] rounded animate-pulse" />
-            <div className="h-6 w-1/3 bg-[#EFE9DF] rounded animate-pulse" />
-            <div className="h-32 bg-[#EFE9DF] rounded animate-pulse" />
+            <div className="h-8 w-2/3 bg-[#F2ECE1] rounded animate-pulse" />
+            <div className="h-6 w-1/3 bg-[#F2ECE1] rounded animate-pulse" />
+            <div className="h-32 bg-[#F2ECE1] rounded animate-pulse" />
           </div>
         </div>
       </div>
@@ -88,13 +88,10 @@ export const ProductDetail: React.FC = () => {
   if (!product) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-4">
-        <h1 className="font-serif-display text-3xl text-[#2C1E16]">Fabric Not Found</h1>
-        <p className="text-sm text-[#6E5D53]">
-          The fabric you are looking for may have been sold out or moved.
-        </p>
+        <h1 className="font-serif-display text-3xl text-[#382920]">Fabric Not Found</h1>
         <Link
           to="/shop"
-          className="inline-block px-6 py-3 rounded-full bg-[#2C1E16] text-white text-sm font-medium"
+          className="inline-block px-6 py-3 rounded-full bg-[#382920] text-[#FBF9F5] text-sm font-medium"
         >
           Browse All Fabrics
         </Link>
@@ -162,28 +159,27 @@ export const ProductDetail: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FAF7F2] py-10">
+    <div className="atelier-surface py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav className="text-xs text-[#6E5D53] mb-6 flex flex-wrap items-center gap-2">
-          <Link to="/" className="hover:text-[#B8860B]">Home</Link>
+        <nav className="text-xs text-[#7D6A5B] mb-6 flex flex-wrap items-center gap-2">
+          <Link to="/" className="hover:text-[#B58938]">Home</Link>
           <span>/</span>
-          <Link to="/shop" className="hover:text-[#B8860B]">Shop</Link>
+          <Link to="/shop" className="hover:text-[#B58938]">Shop</Link>
           <span>/</span>
-          <span className="text-[#6E5D53]">{product.category}</span>
+          <span>{product.category}</span>
           <span>/</span>
-          <span className="text-[#2C1E16] font-semibold">{product.name}</span>
+          <span className="text-[#382920] font-semibold">{product.name}</span>
         </nav>
 
-        {/* Main Grid */}
-        <div className="grid lg:grid-cols-12 gap-10 bg-white rounded-2xl border border-[#E6DDD0] p-6 sm:p-8">
+        {/* Main Atelier Dossier */}
+        <div className="grid lg:grid-cols-12 gap-10 bg-white rounded-3xl border border-[#E5DAC9] p-6 sm:p-10 shadow-sm">
           {/* Gallery */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="aspect-[4/3] rounded-xl overflow-hidden bg-[#EFE9DF] border border-[#E6DDD0]">
+            <div className="group aspect-[4/3] rounded-2xl overflow-hidden bg-[#F2ECE1] border border-[#E5DAC9]">
               <img
                 src={activeImage || allImages[0]}
                 alt={product.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
 
@@ -194,21 +190,36 @@ export const ProductDetail: React.FC = () => {
                     key={i}
                     type="button"
                     onClick={() => setActiveImage(img)}
-                    className={`w-20 h-20 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
-                      activeImage === img ? "border-[#B8860B]" : "border-[#E6DDD0] opacity-75 hover:opacity-100"
+                    className={`w-24 h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+                      activeImage === img
+                        ? "border-[#B58938] shadow-sm"
+                        : "border-[#E5DAC9] opacity-75 hover:opacity-100"
                     }`}
                   >
-                    <img src={img} alt={`${product.name} view ${i + 1}`} className="w-full h-full object-cover" />
+                    <img
+                      src={img}
+                      alt={`${product.name} swatch ${i + 1}`}
+                      className="w-full h-full object-cover"
+                    />
                   </button>
                 ))}
               </div>
             )}
+
+            {/* Yardage Quick Guide */}
+            <div className="p-4 rounded-2xl bg-[#FBF9F5] border border-[#E5DAC9] text-xs text-[#5C493C] flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-[#382920] flex items-center gap-1.5">
+                <Scissors className="w-4 h-4 text-[#B58938]" />
+                Tailoring Yardage Guide:
+              </span>
+              <span>Shirt: 2.5m &bull; Trouser: 2m &bull; Full Shalwar Kameez: 4.5m – 5m</span>
+            </div>
           </div>
 
-          {/* Info & Meter Calculator */}
+          {/* Info & Meterage Calculator */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B8860B]">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B58938]">
                 <span>{product.category}</span>
                 {product.subcategory && (
                   <>
@@ -217,69 +228,70 @@ export const ProductDetail: React.FC = () => {
                   </>
                 )}
                 {product.sku && (
-                  <span className="ml-auto text-[#6E5D53] font-mono">SKU: {product.sku}</span>
+                  <span className="ml-auto text-[#7D6A5B] font-mono">{product.sku}</span>
                 )}
               </div>
 
-              <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] mt-2">
+              <h1 className="font-serif-display text-4xl sm:text-5xl font-semibold text-[#382920] mt-2 leading-tight">
                 {product.name}
               </h1>
 
               <div className="flex items-center gap-4 mt-3">
-                <div className="flex items-center gap-1 text-[#B8860B]">
-                  <Star className="w-4 h-4 fill-[#B8860B]" />
-                  <span className="text-sm font-bold text-[#2C1E16]">
+                <div className="flex items-center gap-1 text-[#B58938]">
+                  <Star className="w-4 h-4 fill-[#B58938]" />
+                  <span className="text-sm font-bold text-[#382920]">
                     {product.rating?.toFixed(1) || "4.8"}
                   </span>
-                  <span className="text-xs text-[#6E5D53]">({reviews.length} reviews)</span>
+                  <span className="text-xs text-[#7D6A5B]">({reviews.length} reviews)</span>
                 </div>
                 <span
-                  className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                  className={`text-xs font-semibold px-3 py-0.5 rounded-full ${
                     product.inStock
-                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                      ? "bg-[#F6F1E7] text-[#382920] border border-[#DFD2BE]"
                       : "bg-red-50 text-red-700 border border-red-200"
                   }`}
                 >
                   {product.inStock
-                    ? `In Stock (${product.stockMeters} meters available)`
-                    : "Currently Out of Stock"}
+                    ? `${product.stockMeters} meters on bolt`
+                    : "Out of Stock"}
                 </span>
               </div>
             </div>
 
             {/* Price Per Meter */}
-            <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E6DDD0] flex items-center justify-between flex-wrap gap-3">
+            <div className="p-5 rounded-2xl bg-[#F6F1E7] border border-[#E5DAC9] flex items-center justify-between flex-wrap gap-3">
               <div>
-                <p className="text-xs uppercase tracking-wider text-[#6E5D53] font-medium">
+                <p className="text-[11px] uppercase tracking-widest text-[#7D6A5B] font-semibold">
                   Price Per Meter (PKR)
                 </p>
                 <div className="flex items-baseline gap-2.5 mt-0.5">
-                  <span className="text-3xl font-bold text-[#2C1E16]">
+                  <span className="text-3xl font-bold text-[#382920]">
                     {formatPKR(product.pricePerMeter)}
                   </span>
-                  <span className="text-sm text-[#6E5D53]">/ meter</span>
+                  <span className="text-sm text-[#5C493C]">/ meter</span>
                   {product.originalPricePerMeter && product.originalPricePerMeter > product.pricePerMeter && (
-                    <span className="text-sm text-[#6E5D53] line-through">
+                    <span className="text-sm text-[#7D6A5B] line-through">
                       {formatPKR(product.originalPricePerMeter)}/m
                     </span>
                   )}
                 </div>
               </div>
               {product.discountPercent && product.discountPercent > 0 ? (
-                <span className="px-3 py-1 rounded-full bg-[#2C1E16] text-[#D4AF37] text-xs font-bold">
+                <span className="px-3.5 py-1 rounded-full bg-[#382920] text-[#FBF9F5] text-xs font-semibold">
                   Save {product.discountPercent}%
                 </span>
               ) : null}
             </div>
 
-            <p className="text-sm text-[#6E5D53] leading-relaxed">{product.description}</p>
+            <p className="text-sm sm:text-base text-[#5C493C] leading-relaxed">
+              {product.description}
+            </p>
 
-            {/* Color Selection */}
+            {/* Color Swatches */}
             {product.colors && product.colors.length > 0 && (
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#2C1E16] mb-2.5">
-                  Available Color:{" "}
-                  <span className="text-[#B8860B]">{selectedColor?.name}</span>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#382920] mb-2.5">
+                  Shade: <span className="text-[#B58938]">{selectedColor?.name}</span>
                 </p>
                 <div className="flex flex-wrap gap-2.5">
                   {product.colors.map((c, idx) => (
@@ -290,14 +302,14 @@ export const ProductDetail: React.FC = () => {
                         setSelectedColorIdx(idx);
                         if (c.image) setActiveImage(c.image);
                       }}
-                      className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
+                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-medium transition-all ${
                         idx === selectedColorIdx
-                          ? "border-[#2C1E16] bg-[#2C1E16] text-white"
-                          : "border-[#E6DDD0] bg-white text-[#2C1E16] hover:border-[#B8860B]"
+                          ? "border-[#382920] bg-[#382920] text-[#FBF9F5]"
+                          : "border-[#E5DAC9] bg-[#FBF9F5] text-[#382920] hover:border-[#B58938]"
                       }`}
                     >
                       <span
-                        className="w-3.5 h-3.5 rounded-full border border-white/40"
+                        className="w-3.5 h-3.5 rounded-full border border-white/50"
                         style={{ backgroundColor: c.hex }}
                       />
                       {c.name}
@@ -307,15 +319,13 @@ export const ProductDetail: React.FC = () => {
               </div>
             )}
 
-            {/* Meter Selector & Automatic Price Calculation */}
-            <div className="p-5 rounded-xl bg-[#EFE9DF]/60 border border-[#E6DDD0] space-y-4">
+            {/* Meter Calculator */}
+            <div className="p-5 rounded-2xl bg-[#FBF9F5] border border-[#DFD2BE] space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#2C1E16]">
-                  Select Quantity in Meters
+                <label className="text-xs font-semibold uppercase tracking-widest text-[#382920]">
+                  Select Cut Length (Meters)
                 </label>
-                <span className="text-xs text-[#6E5D53]">
-                  Typical Shalwar Kameez: 4m – 5m &bull; Shirt: 2.5m
-                </span>
+                <span className="text-xs text-[#7D6A5B]">Instant PKR calculation</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -325,10 +335,10 @@ export const ProductDetail: React.FC = () => {
                     type="button"
                     disabled={preset > product.stockMeters}
                     onClick={() => handleMetersChange(preset)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                       meters === preset
-                        ? "bg-[#2C1E16] text-white border-[#2C1E16]"
-                        : "bg-white text-[#2C1E16] border-[#E6DDD0] hover:border-[#B8860B]"
+                        ? "bg-[#382920] text-[#FBF9F5] border-[#382920]"
+                        : "bg-white text-[#382920] border-[#E5DAC9] hover:border-[#B58938]"
                     } disabled:opacity-40`}
                   >
                     {preset}m
@@ -337,12 +347,11 @@ export const ProductDetail: React.FC = () => {
               </div>
 
               <div className="flex items-center justify-between gap-4 pt-1">
-                <div className="inline-flex items-center bg-white border border-[#E6DDD0] rounded-lg overflow-hidden">
+                <div className="inline-flex items-center bg-white border border-[#E5DAC9] rounded-full overflow-hidden">
                   <button
                     type="button"
                     onClick={() => handleMetersChange(meters - 0.5)}
-                    className="p-2.5 hover:bg-[#FAF7F2] text-[#2C1E16]"
-                    aria-label="Decrease meters"
+                    className="p-2.5 hover:bg-[#F6F1E7] text-[#382920]"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -353,45 +362,44 @@ export const ProductDetail: React.FC = () => {
                     max={product.stockMeters}
                     value={meters}
                     onChange={(e) => handleMetersChange(Number(e.target.value))}
-                    className="w-20 text-center font-semibold text-sm text-[#2C1E16] focus:outline-none"
+                    className="w-16 text-center font-semibold text-sm text-[#382920] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => handleMetersChange(meters + 0.5)}
-                    className="p-2.5 hover:bg-[#FAF7F2] text-[#2C1E16]"
-                    aria-label="Increase meters"
+                    className="p-2.5 hover:bg-[#F6F1E7] text-[#382920]"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                 </div>
 
                 <div className="text-right">
-                  <p className="text-xs text-[#6E5D53]">
+                  <p className="text-xs text-[#7D6A5B]">
                     {formatMeters(meters)} &times; {formatPKR(product.pricePerMeter)}/m
                   </p>
-                  <p className="text-xl font-bold text-[#2C1E16]">
-                    Total: {formatPKR(calculatedTotal)}
+                  <p className="text-2xl font-bold text-[#382920]">
+                    {formatPKR(calculatedTotal)}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Action Buttons */}
+            {/* CTAs */}
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 disabled={!product.inStock}
                 onClick={handleAddToCart}
-                className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#2C1E16] hover:bg-[#4A3528] text-white font-semibold text-sm transition-colors disabled:opacity-50"
+                className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#382920] hover:bg-[#5C493C] text-[#FBF9F5] font-semibold text-sm transition-colors disabled:opacity-50"
               >
-                <ShoppingBag className="w-4 h-4 text-[#D4AF37]" />
-                Add to Cart
+                <ShoppingBag className="w-4 h-4 text-[#C9A45C]" />
+                Add to Bag
               </button>
               <button
                 type="button"
                 disabled={!product.inStock}
                 onClick={handleBuyNow}
-                className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#B8860B] hover:bg-[#C59B27] text-white font-semibold text-sm transition-colors disabled:opacity-50"
+                className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#B58938] hover:bg-[#C9A45C] text-white font-semibold text-sm transition-colors disabled:opacity-50"
               >
                 <Zap className="w-4 h-4" />
                 Buy Now
@@ -399,11 +407,10 @@ export const ProductDetail: React.FC = () => {
               <button
                 type="button"
                 onClick={handleWishlist}
-                title="Save to Wishlist"
                 className={`p-3.5 rounded-full border transition-colors ${
                   wishlisted
-                    ? "bg-[#B8860B] border-[#B8860B] text-white"
-                    : "border-[#E6DDD0] text-[#2C1E16] hover:border-[#B8860B]"
+                    ? "bg-[#B58938] border-[#B58938] text-white"
+                    : "border-[#E5DAC9] text-[#382920] hover:border-[#B58938]"
                 }`}
               >
                 <Heart className={`w-5 h-5 ${wishlisted ? "fill-current" : ""}`} />
@@ -411,63 +418,71 @@ export const ProductDetail: React.FC = () => {
             </div>
 
             {addedBanner && (
-              <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-[#F6F1E7] border border-[#C9A45C] text-[#382920] text-sm flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-emerald-700" />
-                  Added {formatMeters(meters)} of {product.name} to your cart.
+                  <Check className="w-4 h-4 text-[#B58938]" />
+                  Added {formatMeters(meters)} of {product.name} to your bag.
                 </span>
                 <Link to="/cart" className="font-semibold underline">
-                  View Cart
+                  View Bag
                 </Link>
               </div>
             )}
 
-            {/* Fabric Specifications */}
-            <div className="pt-4 border-t border-[#E6DDD0]">
-              <h2 className="font-serif-display text-lg font-semibold text-[#2C1E16] mb-3">
-                Textile Specifications
+            {/* Fabric Dossier */}
+            <div className="pt-4 border-t border-[#E5DAC9]">
+              <h2 className="font-serif-display text-xl font-semibold text-[#382920] mb-3">
+                Fabric Dossier
               </h2>
               <div className="grid sm:grid-cols-2 gap-3 text-sm">
-                <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E6DDD0] flex items-start gap-2.5">
-                  <Layers className="w-4 h-4 text-[#B8860B] shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-[#FBF9F5] border border-[#E5DAC9] flex items-start gap-2.5">
+                  <Layers className="w-4 h-4 text-[#B58938] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs text-[#6E5D53] block">Composition</span>
-                    <span className="font-medium text-[#2C1E16]">{product.composition}</span>
+                    <span className="text-[11px] uppercase tracking-wider text-[#7D6A5B] block">
+                      Composition
+                    </span>
+                    <span className="font-medium text-[#382920]">{product.composition}</span>
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E6DDD0] flex items-start gap-2.5">
-                  <Ruler className="w-4 h-4 text-[#B8860B] shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-[#FBF9F5] border border-[#E5DAC9] flex items-start gap-2.5">
+                  <Ruler className="w-4 h-4 text-[#B58938] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs text-[#6E5D53] block">Fabric Width</span>
-                    <span className="font-medium text-[#2C1E16]">{product.fabricWidth}</span>
+                    <span className="text-[11px] uppercase tracking-wider text-[#7D6A5B] block">
+                      Fabric Width
+                    </span>
+                    <span className="font-medium text-[#382920]">{product.fabricWidth}</span>
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E6DDD0] flex items-start gap-2.5">
-                  <SunSnow className="w-4 h-4 text-[#B8860B] shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-[#FBF9F5] border border-[#E5DAC9] flex items-start gap-2.5">
+                  <SunSnow className="w-4 h-4 text-[#B58938] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs text-[#6E5D53] block">Season</span>
-                    <span className="font-medium text-[#2C1E16]">{product.season}</span>
+                    <span className="text-[11px] uppercase tracking-wider text-[#7D6A5B] block">
+                      Season
+                    </span>
+                    <span className="font-medium text-[#382920]">{product.season}</span>
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E6DDD0] flex items-start gap-2.5">
-                  <Sparkles className="w-4 h-4 text-[#B8860B] shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-[#FBF9F5] border border-[#E5DAC9] flex items-start gap-2.5">
+                  <Sparkles className="w-4 h-4 text-[#B58938] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs text-[#6E5D53] block">Quality &amp; Texture</span>
-                    <span className="font-medium text-[#2C1E16]">{product.qualityTexture}</span>
+                    <span className="text-[11px] uppercase tracking-wider text-[#7D6A5B] block">
+                      Texture &amp; Finish
+                    </span>
+                    <span className="font-medium text-[#382920]">{product.qualityTexture}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-3 flex flex-wrap gap-4 text-xs text-[#6E5D53]">
+              <div className="mt-3 flex flex-wrap gap-4 text-xs text-[#5C493C]">
                 {product.designsPatterns?.length > 0 && (
                   <div>
-                    <strong className="text-[#2C1E16]">Patterns:</strong>{" "}
+                    <strong className="text-[#382920]">Patterns:</strong>{" "}
                     {product.designsPatterns.join(", ")}
                   </div>
                 )}
                 {product.recommendedUses?.length > 0 && (
                   <div>
-                    <strong className="text-[#2C1E16]">Recommended Uses:</strong>{" "}
+                    <strong className="text-[#382920]">Recommended Uses:</strong>{" "}
                     {product.recommendedUses.join(", ")}
                   </div>
                 )}
@@ -476,40 +491,40 @@ export const ProductDetail: React.FC = () => {
           </div>
         </div>
 
-        {/* Reviews Section */}
+        {/* Reviews */}
         <section className="mt-12 grid lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E6DDD0] p-6 sm:p-8 space-y-6">
-            <h2 className="font-serif-display text-2xl font-semibold text-[#2C1E16]">
-              Customer Reviews ({reviews.length})
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#E5DAC9] p-6 sm:p-8 space-y-6">
+            <h2 className="font-serif-display text-2xl font-semibold text-[#382920]">
+              Patron Reviews ({reviews.length})
             </h2>
             {reviews.length === 0 ? (
-              <p className="text-sm text-[#6E5D53]">
-                No reviews yet. Be the first to share your experience with this fabric.
+              <p className="text-sm text-[#7D6A5B]">
+                No reviews yet. Be the first to share your tailoring experience.
               </p>
             ) : (
               <div className="space-y-4">
                 {reviews.map((rev) => (
-                  <div key={rev._id} className="pb-4 border-b border-[#FAF7F2] last:border-0">
+                  <div key={rev._id} className="pb-4 border-b border-[#F2ECE1] last:border-0">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-sm text-[#2C1E16]">
+                      <span className="font-semibold text-sm text-[#382920]">
                         {rev.userName} {rev.city ? `(${rev.city})` : ""}
                       </span>
-                      <div className="flex items-center gap-0.5 text-[#B8860B]">
+                      <div className="flex items-center gap-0.5 text-[#B58938]">
                         {Array.from({ length: rev.rating }).map((_, idx) => (
-                          <Star key={idx} className="w-3.5 h-3.5 fill-[#B8860B]" />
+                          <Star key={idx} className="w-3.5 h-3.5 fill-[#B58938]" />
                         ))}
                       </div>
                     </div>
-                    <p className="text-sm text-[#6E5D53] mt-1.5">{rev.comment}</p>
+                    <p className="text-sm text-[#5C493C] mt-1.5">{rev.comment}</p>
                   </div>
                 ))}
               </div>
             )}
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E6DDD0] p-6 sm:p-8">
-            <h3 className="font-serif-display text-xl font-semibold text-[#2C1E16] mb-4">
-              Write a Review
+          <div className="lg:col-span-5 bg-white rounded-3xl border border-[#E5DAC9] p-6 sm:p-8">
+            <h3 className="font-serif-display text-2xl font-semibold text-[#382920] mb-4">
+              Share Your Review
             </h3>
             <form onSubmit={handleReviewSubmit} className="space-y-4">
               {!user && (
@@ -520,31 +535,26 @@ export const ProductDetail: React.FC = () => {
                     placeholder="Your Name"
                     value={revName}
                     onChange={(e) => setRevName(e.target.value)}
-                    className="px-3.5 py-2 text-sm bg-[#FAF7F2] border border-[#E6DDD0] rounded-lg"
+                    className="px-3.5 py-2 text-sm bg-[#FBF9F5] border border-[#E5DAC9] rounded-xl"
                   />
                   <input
                     type="text"
                     placeholder="City (e.g. Lahore)"
                     value={revCity}
                     onChange={(e) => setRevCity(e.target.value)}
-                    className="px-3.5 py-2 text-sm bg-[#FAF7F2] border border-[#E6DDD0] rounded-lg"
+                    className="px-3.5 py-2 text-sm bg-[#FBF9F5] border border-[#E5DAC9] rounded-xl"
                   />
                 </div>
               )}
 
               <div>
-                <label className="text-xs font-semibold text-[#6E5D53] block mb-1">Rating</label>
+                <label className="text-xs font-semibold text-[#7D6A5B] block mb-1">Rating</label>
                 <div className="flex items-center gap-2">
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                      key={star}
-                      type="button"
-                      onClick={() => setRevRating(star)}
-                      className="p-1"
-                    >
+                    <button key={star} type="button" onClick={() => setRevRating(star)} className="p-1">
                       <Star
                         className={`w-5 h-5 ${
-                          star <= revRating ? "fill-[#B8860B] text-[#B8860B]" : "text-[#D6C8B8]"
+                          star <= revRating ? "fill-[#B58938] text-[#B58938]" : "text-[#DFD2BE]"
                         }`}
                       />
                     </button>
@@ -557,14 +567,14 @@ export const ProductDetail: React.FC = () => {
                 required
                 value={revComment}
                 onChange={(e) => setRevComment(e.target.value)}
-                placeholder="Share your thoughts on fabric weave, drape, and quality..."
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E6DDD0] rounded-lg focus:outline-none focus:border-[#B8860B]"
+                placeholder="Share your thoughts on weave, drape, and tailoring..."
+                className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E5DAC9] rounded-xl focus:outline-none focus:border-[#B58938]"
               />
 
               <button
                 type="submit"
                 disabled={revSubmitting}
-                className="w-full py-2.5 rounded-full bg-[#2C1E16] hover:bg-[#4A3528] text-white text-sm font-semibold transition-colors"
+                className="w-full py-2.5 rounded-full bg-[#382920] hover:bg-[#5C493C] text-[#FBF9F5] text-sm font-semibold transition-colors"
               >
                 {revSubmitting ? "Submitting..." : "Submit Review"}
               </button>
@@ -572,11 +582,11 @@ export const ProductDetail: React.FC = () => {
           </div>
         </section>
 
-        {/* Related Products */}
+        {/* Related */}
         {related.length > 0 && (
           <section className="mt-14">
-            <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#2C1E16] mb-6">
-              Related Fabrics
+            <h2 className="font-serif-display text-3xl font-semibold text-[#382920] mb-6">
+              Complementary Weaves
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {related.map((p) => (

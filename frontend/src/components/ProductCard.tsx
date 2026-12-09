@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Heart, ShoppingBag, Star } from "lucide-react";
+import { Heart, ShoppingBag, Star, Scissors } from "lucide-react";
 import type { Product } from "../types";
 import { formatPKR } from "../utils/format";
 import { useCart } from "../context/CartContext";
@@ -15,10 +15,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { isInWishlist, toggleWishlist } = useAuth();
   const navigate = useNavigate();
 
-  const primaryImage =
+  const [activeColorIdx, setActiveColorIdx] = useState(0);
+
+  const activeColor = product.colors?.[activeColorIdx];
+  const displayImage =
+    activeColor?.image ||
     product.images?.[0] ||
-    product.colors?.[0]?.image ||
-    "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80";
+    "/images/fabrics/cotton-ivory.jpg";
 
   const wishlisted = isInWishlist(product._id);
 
@@ -35,108 +38,129 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addToCart(product, product.minOrderMeters || 1);
+    addToCart(product, product.minOrderMeters || 1, activeColor?.name, displayImage);
   };
 
   return (
     <Link
       to={`/product/${product.slug}`}
-      className="group bg-white rounded-xl border border-[#E6DDD0] overflow-hidden hover:shadow-lg hover:border-[#B8860B]/50 transition-all duration-300 flex flex-col"
+      className="group atelier-card rounded-2xl overflow-hidden flex flex-col"
     >
-      {/* Image */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#EFE9DF]">
-        <img
-          src={primaryImage}
-          alt={product.name}
-          loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
+      {/* Tactile Swatch Frame */}
+      <div className="p-2.5 pb-0">
+        <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F2ECE1]">
+          <img
+            src={displayImage}
+            alt={product.name}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
 
-        {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-          {product.discountPercent && product.discountPercent > 0 ? (
-            <span className="px-2.5 py-1 text-[11px] font-semibold bg-[#2C1E16] text-[#D4AF37] rounded-full">
-              {product.discountPercent}% OFF
-            </span>
-          ) : null}
-          {product.isNewArrival && (
-            <span className="px-2.5 py-1 text-[11px] font-semibold bg-[#FAF7F2]/95 text-[#2C1E16] rounded-full border border-[#E6DDD0]">
-              New Arrival
-            </span>
-          )}
-        </div>
+          {/* Top-Left Editorial Badges */}
+          <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+            {product.discountPercent && product.discountPercent > 0 ? (
+              <span className="px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-bold bg-[#382920] text-[#FBF9F5] rounded-full">
+                {product.discountPercent}% Off
+              </span>
+            ) : null}
+            {product.isNewArrival && (
+              <span className="px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-semibold bg-[#FBF9F5]/95 text-[#382920] rounded-full border border-[#E5DAC9]">
+                New Weave
+              </span>
+            )}
+          </div>
 
-        {/* Wishlist Button */}
-        <button
-          type="button"
-          onClick={handleWishlist}
-          aria-label="Toggle Wishlist"
-          className={`absolute top-3 right-3 p-2 rounded-full transition-colors ${
-            wishlisted
-              ? "bg-[#B8860B] text-white"
-              : "bg-white/90 text-[#2C1E16] hover:bg-[#2C1E16] hover:text-white"
-          }`}
-        >
-          <Heart className={`w-4 h-4 ${wishlisted ? "fill-current" : ""}`} />
-        </button>
+          {/* Wishlist */}
+          <button
+            type="button"
+            onClick={handleWishlist}
+            aria-label="Toggle Wishlist"
+            className={`absolute top-2.5 right-2.5 p-2 rounded-full transition-colors ${
+              wishlisted
+                ? "bg-[#B58938] text-white"
+                : "bg-[#FBF9F5]/90 text-[#382920] hover:bg-[#382920] hover:text-white"
+            }`}
+          >
+            <Heart className={`w-3.5 h-3.5 ${wishlisted ? "fill-current" : ""}`} />
+          </button>
 
-        {!product.inStock && (
-          <div className="absolute inset-0 bg-[#2C1E16]/50 flex items-center justify-center">
-            <span className="px-4 py-1.5 bg-white text-[#2C1E16] text-xs font-semibold rounded-full">
-              Out of Stock
+          {/* Hover Season / Width Stamp */}
+          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span className="px-2.5 py-1 rounded-full bg-[#FBF9F5]/95 text-[10px] font-semibold text-[#5C493C] border border-[#E5DAC9]">
+              {product.season} &bull; {product.fabricWidth?.split(" ")[0] || "54\""}
             </span>
           </div>
-        )}
+
+          {!product.inStock && (
+            <div className="absolute inset-0 bg-[#FBF9F5]/75 backdrop-blur-[2px] flex items-center justify-center">
+              <span className="px-4 py-1.5 bg-[#382920] text-[#FBF9F5] text-xs font-semibold rounded-full">
+                Sold Out
+              </span>
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Content */}
-      <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+      {/* Swatch Details */}
+      <div className="p-4 pt-3.5 flex-1 flex flex-col justify-between space-y-3">
         <div>
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#6E5D53] mb-1">
-            <span>{product.subcategory || product.category}</span>
-            <span className="flex items-center gap-1 text-[#B8860B] font-semibold">
-              <Star className="w-3 h-3 fill-[#B8860B]" />
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#7D6A5B] font-medium">
+            <span className="truncate">{product.subcategory || product.category}</span>
+            <span className="flex items-center gap-1 text-[#B58938] font-semibold shrink-0">
+              <Star className="w-3 h-3 fill-[#B58938]" />
               {product.rating?.toFixed(1) || "4.8"}
             </span>
           </div>
 
-          <h3 className="font-serif-display text-base font-semibold text-[#2C1E16] group-hover:text-[#B8860B] transition-colors line-clamp-1">
+          <h3 className="font-serif-display text-xl font-semibold text-[#382920] group-hover:text-[#B58938] transition-colors mt-1 leading-snug line-clamp-1">
             {product.name}
           </h3>
 
-          <p className="text-xs text-[#6E5D53] mt-1 line-clamp-1">
-            {product.composition} &bull; {product.season}
+          <p className="text-xs text-[#7D6A5B] mt-1 line-clamp-1">
+            {product.composition}
           </p>
         </div>
 
-        {/* Color Swatches */}
+        {/* Interactive Color Swatches */}
         {product.colors && product.colors.length > 0 && (
           <div className="flex items-center gap-1.5">
-            {product.colors.slice(0, 4).map((c) => (
-              <span
+            {product.colors.slice(0, 4).map((c, idx) => (
+              <button
                 key={c.name}
+                type="button"
                 title={c.name}
-                className="w-4 h-4 rounded-full border border-[#E6DDD0]"
-                style={{ backgroundColor: c.hex || "#2C1E16" }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setActiveColorIdx(idx);
+                }}
+                className={`w-4 h-4 rounded-full border transition-transform ${
+                  idx === activeColorIdx
+                    ? "border-[#382920] scale-110 ring-1 ring-[#B58938] ring-offset-1"
+                    : "border-[#DFD2BE] hover:scale-105"
+                }`}
+                style={{ backgroundColor: c.hex || "#382920" }}
               />
             ))}
-            {product.colors.length > 4 && (
-              <span className="text-[11px] text-[#6E5D53]">+{product.colors.length - 4}</span>
+            {activeColor && (
+              <span className="text-[11px] text-[#7D6A5B] ml-1 truncate">
+                {activeColor.name}
+              </span>
             )}
           </div>
         )}
 
-        {/* Price + Quick Add */}
-        <div className="pt-2 border-t border-[#FAF7F2] flex items-center justify-between gap-2">
+        {/* PKR Price + Cut From Bolt */}
+        <div className="pt-2.5 border-t border-[#F2ECE1] flex items-center justify-between gap-2">
           <div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-base font-bold text-[#2C1E16]">
+            <div className="flex items-baseline gap-1">
+              <span className="text-base font-bold text-[#382920]">
                 {formatPKR(product.pricePerMeter)}
               </span>
-              <span className="text-xs text-[#6E5D53]">/meter</span>
+              <span className="text-[11px] text-[#7D6A5B]">/ meter</span>
             </div>
             {product.originalPricePerMeter && product.originalPricePerMeter > product.pricePerMeter && (
-              <span className="text-xs text-[#6E5D53] line-through">
+              <span className="text-[11px] text-[#7D6A5B] line-through">
                 {formatPKR(product.originalPricePerMeter)}/m
               </span>
             )}
@@ -146,10 +170,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             type="button"
             disabled={!product.inStock}
             onClick={handleQuickAdd}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#EFE9DF] hover:bg-[#2C1E16] text-[#2C1E16] hover:text-white text-xs font-semibold transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F6F1E7] border border-[#E5DAC9] hover:bg-[#382920] hover:text-[#FBF9F5] hover:border-[#382920] text-[#382920] text-xs font-semibold transition-colors disabled:opacity-40"
           >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            Add 1m
+            <Scissors className="w-3 h-3 text-[#B58938]" />
+            Cut 1m
           </button>
         </div>
       </div>

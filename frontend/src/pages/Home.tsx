@@ -10,10 +10,50 @@ import {
   Sparkles,
   CheckCircle2,
   Tag,
+  Scissors,
 } from "lucide-react";
 import api from "../api/client";
 import type { Category, Product, SiteData } from "../types";
 import ProductCard from "../components/ProductCard";
+
+const DRAPE_GUIDES = [
+  {
+    id: "crisp",
+    label: "Crisp & Tailored",
+    fabrics: "Egyptian Cotton, Premium Cotton, Linen, Jacquard, Denim",
+    meterage: "4.5m – 5m for Shalwar Kameez • 2.5m for Shirt",
+    desc: "Structured, breathable weaves with natural body—engineered for sharp collars, executive kurtas, and summer suiting.",
+    link: "/category/cotton-fabrics",
+    image: "/images/fabrics/cotton-ivory.jpg",
+  },
+  {
+    id: "airy",
+    label: "Airy & Sheer",
+    fabrics: "Printed Lawn, Embroidered Lawn, Pure Chiffon, Organza, Georgette",
+    meterage: "3m for Kameez • 2.5m for Dupatta",
+    desc: "Featherlight, cool-touch summer lawns and translucent chiffon drapes that move effortlessly in warm Pakistani weather.",
+    link: "/category/lawn-fabrics",
+    image: "/images/fabrics/lawn-printed.jpg",
+  },
+  {
+    id: "lustrous",
+    label: "Lustrous & Festive",
+    fabrics: "Raw Silk, Banarsi Silk, Pure Silk, Korean Silk",
+    meterage: "4m for Formal Suit • 2.5m for Bridal Dupatta",
+    desc: "Rich mulberry silk and metallic zari brocades curated for weddings, formal evenings, and heirloom trousseaus.",
+    link: "/category/silk-fabrics",
+    image: "/images/fabrics/raw-silk.jpg",
+  },
+  {
+    id: "plush",
+    label: "Warm & Plush",
+    fabrics: "Cotton Khaddar, Marina Winter Fabric, Micro-Silk Velvet",
+    meterage: "4.5m for Winter Suit • 2.5m for Shawl",
+    desc: "Hand-spun winter khaddar, brushed marina, and dense 9000-grade velvet designed to retain warmth with refined drape.",
+    link: "/category/khaddar-winter-fabrics",
+    image: "/images/fabrics/khaddar.jpg",
+  },
+];
 
 export const Home: React.FC = () => {
   const [siteData, setSiteData] = useState<SiteData | null>(null);
@@ -21,7 +61,7 @@ export const Home: React.FC = () => {
   const [featured, setFeatured] = useState<Product[]>([]);
   const [bestSellers, setBestSellers] = useState<Product[]>([]);
   const [newArrivals, setNewArrivals] = useState<Product[]>([]);
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [activeDrape, setActiveDrape] = useState(0);
   const [loading, setLoading] = useState(true);
 
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -51,31 +91,6 @@ export const Home: React.FC = () => {
     loadHome();
   }, []);
 
-  const banners =
-    siteData?.banners && siteData.banners.length > 0
-      ? siteData.banners
-      : [
-          {
-            title: "Heirloom Weaves, Tailored By The Meter",
-            subtitle:
-              "Explore mercerized Egyptian cottons, hand-loomed khaddar, and pure Banarsi silks—cut to your exact meterage and delivered across Pakistan.",
-            badge: "Signature Collection 2026",
-            ctaText: "Explore Fabrics",
-            ctaLink: "/shop",
-            image:
-              "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1600&q=85",
-            isActive: true,
-          },
-        ];
-
-  useEffect(() => {
-    if (banners.length <= 1) return;
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % banners.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [banners.length]);
-
   const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
     setNewsletterMsg(null);
@@ -91,120 +106,194 @@ export const Home: React.FC = () => {
     }
   };
 
-  const currentBanner = banners[activeSlide] || banners[0];
+  const heroBanner = siteData?.banners?.[0];
+  const currentDrape = DRAPE_GUIDES[activeDrape];
 
   return (
-    <div className="bg-[#FAF7F2]">
-      {/* Hero Section */}
-      <section className="relative bg-[#2C1E16] text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 min-h-[540px]">
-          <div className="lg:col-span-6 flex flex-col justify-center px-6 sm:px-10 lg:px-12 py-14 lg:py-20 z-10">
-            <span className="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#3D2B1F] border border-[#B8860B]/40 text-[#D4AF37] text-xs font-semibold tracking-widest uppercase mb-6">
-              <Sparkles className="w-3.5 h-3.5" />
-              {currentBanner.badge}
-            </span>
-            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.12] text-[#FAF7F2]">
-              {currentBanner.title}
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-[#D6C8B8] leading-relaxed max-w-xl">
-              {currentBanner.subtitle}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to={currentBanner.ctaLink || "/shop"}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#B8860B] hover:bg-[#C59B27] text-white font-semibold text-sm transition-colors"
-              >
-                {currentBanner.ctaText || "Shop Fabrics"}
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/category/silk-fabrics"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#D6C8B8]/40 hover:border-[#D4AF37] text-[#FAF7F2] font-medium text-sm transition-colors"
-              >
-                Bridal &amp; Silk Edit
-              </Link>
+    <div className="atelier-surface">
+      {/* 1. Asymmetric Luminous Atelier Hero */}
+      <section className="relative overflow-hidden border-b border-[#E5DAC9] bg-gradient-to-b from-[#FBF9F5] to-[#F6F1E7]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Editorial Copy */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#E5DAC9] text-[#B58938] text-[11px] font-semibold uppercase tracking-[0.22em]">
+                <Sparkles className="w-3.5 h-3.5" />
+                {heroBanner?.badge || "Atelier Collection 2026"}
+              </div>
+
+              <h1 className="font-serif-display text-5xl sm:text-6xl lg:text-[64px] font-semibold text-[#382920] leading-[1.06]">
+                Heirloom Weaves,{" "}
+                <span className="italic font-normal text-[#B58938]">Cut By The Meter</span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#5C493C] leading-relaxed max-w-xl">
+                {heroBanner?.subtitle ||
+                  "Explore mercerized Egyptian cottons, 90x88 summer lawn, hand-spun khaddar, and pure Banarsi silks—measured precisely from the bolt and delivered across Pakistan."}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <Link
+                  to={heroBanner?.ctaLink || "/shop"}
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#382920] hover:bg-[#5C493C] text-[#FBF9F5] text-sm font-semibold transition-colors"
+                >
+                  {heroBanner?.ctaText || "Explore All Fabrics"}
+                  <ArrowRight className="w-4 h-4 text-[#C9A45C]" />
+                </Link>
+                <Link
+                  to="/category/silk-fabrics"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border border-[#DFD2BE] hover:border-[#B58938] text-[#382920] text-sm font-semibold transition-colors"
+                >
+                  Bridal &amp; Silk Edit
+                </Link>
+              </div>
+
+              {/* Quick Weave Pills */}
+              <div className="pt-4 flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-[#7D6A5B] font-medium mr-1">Popular Weaves:</span>
+                {["Cotton", "Lawn", "Silk", "Chiffon", "Khaddar", "Velvet", "Linen", "Organza"].map(
+                  (w) => (
+                    <Link
+                      key={w}
+                      to={`/shop?search=${encodeURIComponent(w)}`}
+                      className="px-3 py-1 rounded-full bg-white/80 border border-[#E5DAC9] text-[#5C493C] hover:border-[#B58938] hover:text-[#382920] transition-colors"
+                    >
+                      {w}
+                    </Link>
+                  )
+                )}
+              </div>
             </div>
 
-            {banners.length > 1 && (
-              <div className="flex items-center gap-2 mt-10">
-                {banners.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setActiveSlide(idx)}
-                    aria-label={`Slide ${idx + 1}`}
-                    className={`h-1.5 rounded-full transition-all ${
-                      idx === activeSlide ? "w-8 bg-[#D4AF37]" : "w-3 bg-[#6E5D53]"
-                    }`}
-                  />
-                ))}
+            {/* Framed Arched Textile Collage */}
+            <div className="lg:col-span-6 relative">
+              <div className="grid grid-cols-12 gap-4 items-end">
+                <div className="col-span-8">
+                  <div className="rounded-t-[160px] rounded-b-2xl overflow-hidden border-4 border-white shadow-xl bg-[#EDE4D5] aspect-[4/5]">
+                    <img
+                      src={heroBanner?.image || "/images/fabrics/cotton-ivory.jpg"}
+                      alt="Mercerized Egyptian Cotton & Atelier Weaves"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="col-span-4 space-y-4">
+                  <div className="rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-[#EDE4D5] aspect-square">
+                    <img
+                      src="/images/fabrics/raw-silk.jpg"
+                      alt="Pure Raw Silk"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-[#EDE4D5] aspect-[4/5]">
+                    <img
+                      src="/images/fabrics/lawn-printed.jpg"
+                      alt="Printed Summer Lawn"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
               </div>
-            )}
-          </div>
 
-          <div className="lg:col-span-6 relative min-h-[320px] lg:min-h-full">
-            <img
-              src={currentBanner.image}
-              alt={currentBanner.title}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#2C1E16] via-[#2C1E16]/30 to-transparent lg:via-transparent" />
+              {/* Floating Swatch Dossier Card */}
+              <div className="hidden sm:flex items-center gap-3.5 absolute -bottom-4 left-4 bg-white/95 backdrop-blur-md border border-[#E5DAC9] rounded-2xl p-4 shadow-lg max-w-xs">
+                <div className="w-10 h-10 rounded-full bg-[#F6F1E7] border border-[#C9A45C] flex items-center justify-center text-[#B58938] shrink-0">
+                  <Scissors className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="font-serif-display text-base font-semibold text-[#382920]">
+                    Starting Rs. 850 / meter
+                  </p>
+                  <p className="text-[11px] text-[#7D6A5B]">
+                    Custom cuts from 1m &bull; 100% Authentic Weaves
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Popular Categories */}
+      {/* 2. Scrolling Loom Ticker */}
+      <div className="bg-[#F2ECE1] border-b border-[#E5DAC9] py-3 overflow-hidden">
+        <div className="animate-loom-scroll flex items-center gap-8 text-xs uppercase tracking-[0.24em] text-[#5C493C] font-semibold">
+          {[...Array(2)].map((_, rep) => (
+            <React.Fragment key={rep}>
+              <span>Giza Egyptian Cotton</span>
+              <span className="text-[#B58938]">&diams;</span>
+              <span>90&times;88 Summer Lawn</span>
+              <span className="text-[#B58938]">&diams;</span>
+              <span>Pure Mulberry Raw Silk</span>
+              <span className="text-[#B58938]">&diams;</span>
+              <span>Zari Banarsi Brocade</span>
+              <span className="text-[#B58938]">&diams;</span>
+              <span>Hand-Spun Winter Khaddar</span>
+              <span className="text-[#B58938]">&diams;</span>
+              <span>9000 Micro-Silk Velvet</span>
+              <span className="text-[#B58938]">&diams;</span>
+              <span>Pure Flax Linen &amp; Organza</span>
+              <span className="text-[#B58938]">&diams;</span>
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. Curated Weave Chapters (6 Categories) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-[#B8860B] font-semibold">
-              Curated By Weave
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#B58938] font-semibold">
+              The Swatch Archive
             </p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] mt-1">
-              Popular Fabric Categories
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#382920] mt-1">
+              Explore By Fabric Chapter
             </h2>
           </div>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2C1E16] hover:text-[#B8860B]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#382920] hover:text-[#B58938]"
           >
-            View Full Catalog <ArrowRight className="w-4 h-4" />
+            Browse Full Catalog <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categories.map((cat) => (
+          {categories.map((cat, idx) => (
             <Link
               key={cat._id}
               to={`/category/${cat.slug}`}
-              className="group relative rounded-2xl overflow-hidden bg-white border border-[#E6DDD0] hover:border-[#B8860B]/60 hover:shadow-lg transition-all duration-300"
+              className="group atelier-card rounded-2xl overflow-hidden flex flex-col"
             >
-              <div className="aspect-[16/10] overflow-hidden bg-[#EFE9DF]">
-                <img
-                  src={
-                    cat.image ||
-                    "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=900&q=80"
-                  }
-                  alt={cat.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-5">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-serif-display text-xl font-semibold text-[#2C1E16] group-hover:text-[#B8860B] transition-colors">
-                    {cat.name}
-                  </h3>
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-[#EFE9DF] text-[#2C1E16] font-medium">
-                    {cat.productCount ?? cat.subcategories.length} Fabrics
+              <div className="p-3 pb-0">
+                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#F2ECE1]">
+                  <img
+                    src={cat.image || "/images/fabrics/cotton-ivory.jpg"}
+                    alt={cat.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#FBF9F5]/95 border border-[#E5DAC9] text-[10px] font-bold uppercase tracking-widest text-[#382920]">
+                    0{idx + 1}
                   </span>
                 </div>
-                <p className="text-sm text-[#6E5D53] mt-2 line-clamp-2">{cat.description}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {cat.subcategories.slice(0, 3).map((sub) => (
+              </div>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-serif-display text-2xl font-semibold text-[#382920] group-hover:text-[#B58938] transition-colors">
+                      {cat.name}
+                    </h3>
+                    <span className="text-[11px] px-2.5 py-1 rounded-full bg-[#F6F1E7] text-[#5C493C] font-semibold">
+                      {cat.productCount ?? cat.subcategories.length} Fabrics
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#7D6A5B] mt-2 line-clamp-2">{cat.description}</p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-[#F2ECE1] flex flex-wrap gap-1.5">
+                  {cat.subcategories.slice(0, 4).map((sub) => (
                     <span
                       key={sub.slug}
-                      className="text-[11px] px-2 py-0.5 rounded bg-[#FAF7F2] border border-[#E6DDD0] text-[#6E5D53]"
+                      className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FBF9F5] border border-[#E5DAC9] text-[#5C493C]"
                     >
                       {sub.name}
                     </span>
@@ -216,82 +305,144 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Featured Collections */}
-      <section className="bg-white border-y border-[#E6DDD0] py-16">
+      {/* 4. Interactive "Choose Your Drape" Atelier Guide */}
+      <section className="bg-[#F6F1E7] border-y border-[#E5DAC9] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-[#B8860B] font-semibold">
-                House Favorites
-              </p>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] mt-1">
-                Featured Fabric Collections
-              </h2>
-            </div>
-            <Link
-              to="/shop?featured=true"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2C1E16] hover:text-[#B8860B]"
-            >
-              Explore Featured <ArrowRight className="w-4 h-4" />
-            </Link>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#B58938] font-semibold">
+              Tailor&apos;s Drape &amp; Meterage Guide
+            </p>
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#382920] mt-1">
+              Select By Hand-Feel &amp; Silhouette
+            </h2>
           </div>
 
-          {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="h-80 rounded-xl bg-[#EFE9DF] animate-pulse" />
-              ))}
+          <div className="flex flex-wrap justify-center gap-2.5 mb-8">
+            {DRAPE_GUIDES.map((g, idx) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setActiveDrape(idx)}
+                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                  activeDrape === idx
+                    ? "bg-[#382920] text-[#FBF9F5] shadow-sm"
+                    : "bg-white border border-[#E5DAC9] text-[#5C493C] hover:border-[#B58938]"
+                }`}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="bg-white rounded-3xl border border-[#E5DAC9] p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center shadow-sm">
+            <div className="lg:col-span-5">
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#E5DAC9]">
+                <img
+                  src={currentDrape.image}
+                  alt={currentDrape.label}
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {featured.map((product) => (
-                <ProductCard key={product._id} product={product} />
-              ))}
+            <div className="lg:col-span-7 space-y-4">
+              <span className="text-xs uppercase tracking-[0.2em] text-[#B58938] font-semibold">
+                {currentDrape.label}
+              </span>
+              <h3 className="font-serif-display text-3xl font-semibold text-[#382920]">
+                {currentDrape.fabrics}
+              </h3>
+              <p className="text-sm sm:text-base text-[#5C493C] leading-relaxed">
+                {currentDrape.desc}
+              </p>
+              <div className="p-4 rounded-xl bg-[#FBF9F5] border border-[#E5DAC9] inline-flex items-center gap-3">
+                <Ruler className="w-5 h-5 text-[#B58938] shrink-0" />
+                <span className="text-xs sm:text-sm font-semibold text-[#382920]">
+                  Recommended Cut: {currentDrape.meterage}
+                </span>
+              </div>
+              <div className="pt-2">
+                <Link
+                  to={currentDrape.link}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#382920] hover:bg-[#5C493C] text-[#FBF9F5] text-sm font-semibold transition-colors"
+                >
+                  Shop {currentDrape.label} <ArrowRight className="w-4 h-4 text-[#C9A45C]" />
+                </Link>
+              </div>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
-      {/* Special Discounts & Promotional Offers */}
+      {/* 5. Featured Collections */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#B58938] font-semibold">
+              The Atelier Edit
+            </p>
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#382920] mt-1">
+              Featured Fabric Collections
+            </h2>
+          </div>
+          <Link
+            to="/shop?featured=true"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#382920] hover:text-[#B58938]"
+          >
+            View All Featured <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n} className="h-80 rounded-2xl bg-[#F2ECE1] animate-pulse" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featured.map((product) => (
+              <ProductCard key={product._id} product={product} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* 6. Promotional Privileges (Light Cream & Soft Gold) */}
       {siteData?.offers && siteData.offers.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           <div className="grid md:grid-cols-2 gap-6">
             {siteData.offers.map((offer, idx) => (
               <div
                 key={offer._id || idx}
-                className={`rounded-2xl p-8 border flex flex-col justify-between ${
+                className={`rounded-3xl p-8 border flex flex-col justify-between ${
                   idx % 2 === 0
-                    ? "bg-[#2C1E16] text-[#FAF7F2] border-[#4A3528]"
-                    : "bg-[#EFE9DF] text-[#2C1E16] border-[#D6C8B8]"
+                    ? "bg-[#F2ECE1] border-[#DFD2BE]"
+                    : "bg-white border-[#E5DAC9]"
                 }`}
               >
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#B8860B] text-white mb-4">
-                    <Tag className="w-3.5 h-3.5" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] uppercase tracking-wider font-semibold bg-[#382920] text-[#FBF9F5] mb-4">
+                    <Tag className="w-3.5 h-3.5 text-[#C9A45C]" />
                     {offer.badge} &bull; {offer.discountText}
                   </span>
-                  <h3 className="font-serif-display text-2xl font-semibold">{offer.title}</h3>
-                  <p
-                    className={`mt-2 text-sm leading-relaxed ${
-                      idx % 2 === 0 ? "text-[#D6C8B8]" : "text-[#6E5D53]"
-                    }`}
-                  >
+                  <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#382920]">
+                    {offer.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#5C493C] leading-relaxed">
                     {offer.description}
                   </p>
                 </div>
                 <div className="mt-6 flex items-center justify-between flex-wrap gap-3">
                   {offer.code && (
-                    <span className="text-xs font-mono px-3 py-1.5 rounded border border-dashed border-[#B8860B] text-[#B8860B] bg-white/10">
+                    <span className="text-xs font-mono px-3.5 py-1.5 rounded-full border border-dashed border-[#B58938] text-[#382920] bg-[#FBF9F5]">
                       CODE: {offer.code}
                     </span>
                   )}
                   <Link
                     to={offer.link || "/shop"}
-                    className={`inline-flex items-center gap-1.5 text-sm font-semibold ${
-                      idx % 2 === 0 ? "text-[#D4AF37]" : "text-[#2C1E16]"
-                    } hover:underline`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#382920] hover:text-[#B58938]"
                   >
-                    Shop Offer <ArrowRight className="w-4 h-4" />
+                    Explore Offer <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -300,69 +451,69 @@ export const Home: React.FC = () => {
         </section>
       )}
 
-      {/* Best-Selling Fabrics */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-[#B8860B] font-semibold">
-              Most Loved Across Pakistan
-            </p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] mt-1">
-              Best-Selling Fabrics
-            </h2>
-          </div>
-          <Link
-            to="/shop?sort=popular"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2C1E16] hover:text-[#B8860B]"
-          >
-            View All Best Sellers <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {bestSellers.map((product) => (
-            <ProductCard key={product._id} product={product} />
-          ))}
-        </div>
-      </section>
-
-      {/* New Arrivals */}
-      <section className="bg-white border-y border-[#E6DDD0] py-16">
+      {/* 7. Best-Selling Fabrics */}
+      <section className="bg-white border-y border-[#E5DAC9] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-[#B8860B] font-semibold">
-                Fresh Off The Loom
+              <p className="text-[11px] uppercase tracking-[0.26em] text-[#B58938] font-semibold">
+                Patron Favorites
               </p>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] mt-1">
-                New Arrivals
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#382920] mt-1">
+                Best-Selling Fabrics
               </h2>
             </div>
             <Link
-              to="/shop?newArrival=true"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2C1E16] hover:text-[#B8860B]"
+              to="/shop?sort=popular"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#382920] hover:text-[#B58938]"
             >
-              See What&apos;s New <ArrowRight className="w-4 h-4" />
+              View All Best Sellers <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {newArrivals.map((product) => (
+            {bestSellers.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="bg-[#EFE9DF] py-16 border-b border-[#E6DDD0]">
+      {/* 8. New Arrivals */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#B58938] font-semibold">
+              Fresh Off The Loom
+            </p>
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#382920] mt-1">
+              New Arrivals
+            </h2>
+          </div>
+          <Link
+            to="/shop?newArrival=true"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#382920] hover:text-[#B58938]"
+          >
+            See New Weaves <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {newArrivals.map((product) => (
+            <ProductCard key={product._id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* 9. Four Pillars of the Loom */}
+      <section className="bg-[#F6F1E7] border-y border-[#E5DAC9] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#B8860B] font-semibold">
-              The Zari &amp; Loom Standard
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#B58938] font-semibold">
+              The Zari &amp; Loom Promise
             </p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] mt-1">
-              Why Discerning Tailors &amp; Families Choose Us
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#382920] mt-1">
+              Why Discerning Tailors Choose Us
             </h2>
           </div>
 
@@ -371,77 +522,77 @@ export const Home: React.FC = () => {
               {
                 icon: Award,
                 title: "Mill-Direct Authenticity",
-                desc: "Every bolt is sourced directly from trusted Faisalabad, Karachi, and Banarsi weavers with guaranteed thread counts.",
+                desc: "Sourced directly from trusted Faisalabad, Karachi, and Banarsi weavers with verified thread counts.",
               },
               {
                 icon: Ruler,
                 title: "Cut To Exact Meterage",
-                desc: "Order from 1 meter up to full thaan rolls with transparent per-meter pricing in Pakistani Rupees.",
+                desc: "Order from 1 meter up to full thaan rolls with transparent per-meter pricing in PKR.",
               },
               {
                 icon: Truck,
                 title: "Nationwide Cash on Delivery",
-                desc: "Fast, insured parcel dispatch to 120+ Pakistani cities with Cash on Delivery and real-time tracking.",
+                desc: "Insured dispatch to 120+ Pakistani cities with Cash on Delivery and live order tracking.",
               },
               {
                 icon: ShieldCheck,
-                title: "Colorfast & Quality Checked",
-                desc: "Each fabric cut undergoes hand-inspection for weave consistency, width accuracy, and dye fastness.",
+                title: "Hand-Inspected Quality",
+                desc: "Every cut is checked for weave consistency, width accuracy, and colorfast dyeing.",
               },
             ].map((item) => (
               <div
                 key={item.title}
-                className="bg-white rounded-xl p-6 border border-[#E6DDD0] space-y-3"
+                className="bg-white rounded-2xl p-6 border border-[#E5DAC9] space-y-3"
               >
-                <div className="w-11 h-11 rounded-lg bg-[#FAF7F2] border border-[#E6DDD0] flex items-center justify-center text-[#B8860B]">
+                <div className="w-11 h-11 rounded-full bg-[#FBF9F5] border border-[#E5DAC9] flex items-center justify-center text-[#B58938]">
                   <item.icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-serif-display text-lg font-semibold text-[#2C1E16]">
+                <h3 className="font-serif-display text-xl font-semibold text-[#382920]">
                   {item.title}
                 </h3>
-                <p className="text-sm text-[#6E5D53] leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-[#5C493C] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Customer Reviews & Testimonials */}
+      {/* 10. Patron Reviews */}
       {siteData?.testimonials && siteData.testimonials.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#B8860B] font-semibold">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#B58938] font-semibold">
               Verified Patron Reviews
             </p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] mt-1">
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#382920] mt-1">
               Trusted Across Pakistan
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {siteData.testimonials.slice(0, 3).map((rev) => (
               <div
                 key={rev._id}
-                className="bg-white rounded-xl p-6 border border-[#E6DDD0] flex flex-col justify-between space-y-4"
+                className="bg-white rounded-2xl p-7 border border-[#E5DAC9] flex flex-col justify-between space-y-4"
               >
                 <div>
-                  <div className="flex items-center gap-1 text-[#B8860B] mb-3">
+                  <div className="flex items-center gap-1 text-[#B58938] mb-3">
                     {Array.from({ length: rev.rating }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#B8860B]" />
+                      <Star key={i} className="w-4 h-4 fill-[#B58938]" />
                     ))}
                   </div>
-                  <p className="text-sm text-[#2C1E16] leading-relaxed italic">
+                  <p className="font-serif-display text-lg text-[#382920] leading-relaxed italic">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
                 </div>
-                <div className="pt-3 border-t border-[#FAF7F2] flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[#2C1E16]">
+                <div className="pt-3 border-t border-[#F2ECE1] flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#382920]">
                     {rev.userName} &bull; {rev.city || "Pakistan"}
                   </span>
                   {typeof rev.product === "object" && rev.product?.slug && (
                     <Link
                       to={`/product/${rev.product.slug}`}
-                      className="text-[#B8860B] hover:underline font-medium"
+                      className="text-[#B58938] hover:underline font-semibold"
                     >
                       {rev.product.name}
                     </Link>
@@ -453,18 +604,18 @@ export const Home: React.FC = () => {
         </section>
       )}
 
-      {/* Newsletter */}
-      <section className="bg-[#2C1E16] text-white py-16">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-5">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#D4AF37] font-semibold">
+      {/* 11. Light-Theme Textile Journal Newsletter */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+        <div className="bg-[#F2ECE1] border border-[#DFD2BE] rounded-3xl p-8 sm:p-14 text-center space-y-5">
+          <p className="text-[11px] uppercase tracking-[0.26em] text-[#B58938] font-semibold">
             The Textile Journal
           </p>
-          <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold">
-            Receive Early Access To Seasonal Launches
+          <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#382920]">
+            Early Invitations To Seasonal Loom Drops
           </h2>
-          <p className="text-sm text-[#D6C8B8]">
-            Join 12,000+ patrons for first-look invitations to summer lawn drops, winter khaddar
-            weaves, and exclusive member pricing.
+          <p className="text-sm text-[#5C493C] max-w-xl mx-auto">
+            Receive private previews of summer lawn prints, winter khaddar weaves, and seasonal
+            atelier privileges.
           </p>
 
           <form
@@ -477,11 +628,11 @@ export const Home: React.FC = () => {
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="flex-1 px-5 py-3.5 rounded-full bg-[#3D2B1F] border border-[#6E5D53] text-white placeholder-[#B9A896] text-sm focus:outline-none focus:border-[#D4AF37]"
+              className="flex-1 px-5 py-3.5 rounded-full bg-white border border-[#E5DAC9] text-[#382920] placeholder-[#7D6A5B] text-sm focus:outline-none focus:border-[#B58938]"
             />
             <button
               type="submit"
-              className="px-7 py-3.5 rounded-full bg-[#B8860B] hover:bg-[#C59B27] text-white font-semibold text-sm transition-colors"
+              className="px-7 py-3.5 rounded-full bg-[#382920] hover:bg-[#5C493C] text-[#FBF9F5] font-semibold text-sm transition-colors"
             >
               Subscribe
             </button>
@@ -490,10 +641,10 @@ export const Home: React.FC = () => {
           {newsletterMsg && (
             <p
               className={`text-sm flex items-center justify-center gap-1.5 ${
-                newsletterMsg.type === "ok" ? "text-[#D4AF37]" : "text-red-300"
+                newsletterMsg.type === "ok" ? "text-[#382920]" : "text-red-700"
               }`}
             >
-              {newsletterMsg.type === "ok" && <CheckCircle2 className="w-4 h-4" />}
+              {newsletterMsg.type === "ok" && <CheckCircle2 className="w-4 h-4 text-[#B58938]" />}
               {newsletterMsg.text}
             </p>
           )}

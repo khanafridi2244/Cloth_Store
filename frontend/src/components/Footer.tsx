@@ -24,34 +24,35 @@ export const Footer: React.FC = () => {
   }, []);
 
   return (
-    <footer className="bg-[#2C1E16] text-[#EFE9DF] border-t border-[#4A3528]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand */}
-          <div className="space-y-4">
+    <footer className="bg-[#F2ECE1] text-[#382920] border-t border-[#E5DAC9]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+          {/* Editorial Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#FAF7F2] text-[#2C1E16] flex items-center justify-center font-serif-display text-lg font-bold">
-                ZL
+              <div className="w-11 h-11 rounded-full bg-[#FFFFFF] border border-[#C9A45C] flex items-center justify-center font-serif-display text-lg font-bold text-[#382920]">
+                Z&amp;L
               </div>
               <div>
-                <h3 className="font-serif-display text-xl font-semibold text-white">
+                <h3 className="font-serif-display text-2xl font-semibold text-[#382920]">
                   Zari &amp; Loom
                 </h3>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37]">
-                  Pakistani Textile House
+                <p className="text-[10px] uppercase tracking-[0.24em] text-[#B58938] font-semibold">
+                  Heritage Textile Atelier
                 </p>
               </div>
             </div>
-            <p className="text-sm text-[#D6C8B8] leading-relaxed">
-              Curating authentic Pakistani cottons, summer lawns, hand-loomed khaddar, and heirloom
-              Banarsi silks—cut to your exact meterage with nationwide Cash on Delivery.
+            <p className="text-sm text-[#5C493C] leading-relaxed">
+              Three generations of Pakistani weaving expertise—offering mercerized cottons, summer
+              lawns, pure mulberry silks, hand-spun khaddar, and heirloom Banarsi brocades cut to
+              your exact meterage.
             </p>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex items-center gap-2.5 pt-2">
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 rounded-full bg-[#3D2B1F] hover:bg-[#B8860B] text-white transition-colors"
+                className="p-2.5 rounded-full bg-white border border-[#E5DAC9] hover:border-[#B58938] text-[#382920] transition-colors"
                 aria-label="Instagram"
               >
                 <Globe className="w-4 h-4" />
@@ -60,7 +61,7 @@ export const Footer: React.FC = () => {
                 href="https://facebook.com"
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 rounded-full bg-[#3D2B1F] hover:bg-[#B8860B] text-white transition-colors"
+                className="p-2.5 rounded-full bg-white border border-[#E5DAC9] hover:border-[#B58938] text-[#382920] transition-colors"
                 aria-label="Facebook"
               >
                 <Share2 className="w-4 h-4" />
@@ -69,7 +70,7 @@ export const Footer: React.FC = () => {
                 href={`https://wa.me/${contact.whatsapp.replace(/[^0-9]/g, "")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 rounded-full bg-[#3D2B1F] hover:bg-[#B8860B] text-white transition-colors"
+                className="p-2.5 rounded-full bg-white border border-[#E5DAC9] hover:border-[#B58938] text-[#382920] transition-colors"
                 aria-label="WhatsApp"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -77,65 +78,65 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Fabric Categories */}
-          <div>
-            <h4 className="font-serif-display text-base font-semibold text-white mb-4">
-              Fabric Collections
+          {/* Fabric Weaves */}
+          <div className="lg:col-span-3">
+            <h4 className="font-serif-display text-lg font-semibold text-[#382920] mb-4">
+              Fabric Chapters
             </h4>
-            <ul className="space-y-2.5 text-sm text-[#D6C8B8]">
-              <li><Link to="/category/cotton-fabrics" className="hover:text-[#D4AF37] transition-colors">Cotton Fabrics</Link></li>
-              <li><Link to="/category/lawn-fabrics" className="hover:text-[#D4AF37] transition-colors">Lawn Fabrics</Link></li>
-              <li><Link to="/category/silk-fabrics" className="hover:text-[#D4AF37] transition-colors">Silk &amp; Banarsi</Link></li>
-              <li><Link to="/category/chiffon-fabrics" className="hover:text-[#D4AF37] transition-colors">Chiffon Fabrics</Link></li>
-              <li><Link to="/category/khaddar-winter-fabrics" className="hover:text-[#D4AF37] transition-colors">Khaddar &amp; Winter</Link></li>
-              <li><Link to="/category/other-fabrics" className="hover:text-[#D4AF37] transition-colors">Velvet, Organza &amp; Linen</Link></li>
+            <ul className="space-y-2.5 text-sm text-[#5C493C]">
+              <li><Link to="/category/cotton-fabrics" className="hover:text-[#B58938] transition-colors">Cotton &amp; Giza Weaves</Link></li>
+              <li><Link to="/category/lawn-fabrics" className="hover:text-[#B58938] transition-colors">Summer &amp; Embroidered Lawn</Link></li>
+              <li><Link to="/category/silk-fabrics" className="hover:text-[#B58938] transition-colors">Pure &amp; Banarsi Silk</Link></li>
+              <li><Link to="/category/chiffon-fabrics" className="hover:text-[#B58938] transition-colors">Crinkle &amp; Pure Chiffon</Link></li>
+              <li><Link to="/category/khaddar-winter-fabrics" className="hover:text-[#B58938] transition-colors">Khaddar &amp; Winter Marina</Link></li>
+              <li><Link to="/category/other-fabrics" className="hover:text-[#B58938] transition-colors">Velvet, Linen, Organza &amp; Denim</Link></li>
             </ul>
           </div>
 
-          {/* Customer Care */}
-          <div>
-            <h4 className="font-serif-display text-base font-semibold text-white mb-4">
-              Customer Care
+          {/* Client Services */}
+          <div className="lg:col-span-2">
+            <h4 className="font-serif-display text-lg font-semibold text-[#382920] mb-4">
+              Client Care
             </h4>
-            <ul className="space-y-2.5 text-sm text-[#D6C8B8]">
-              <li><Link to="/shop" className="hover:text-[#D4AF37] transition-colors">Browse All Fabrics</Link></li>
-              <li><Link to="/track-order" className="hover:text-[#D4AF37] transition-colors">Track Your Order</Link></li>
-              <li><Link to="/account" className="hover:text-[#D4AF37] transition-colors">My Account &amp; Orders</Link></li>
-              <li><Link to="/about" className="hover:text-[#D4AF37] transition-colors">Our Heritage &amp; Craft</Link></li>
-              <li><Link to="/contact" className="hover:text-[#D4AF37] transition-colors">Contact &amp; Wholesale</Link></li>
-              <li><Link to="/admin/login" className="hover:text-[#D4AF37] transition-colors">Admin Portal</Link></li>
+            <ul className="space-y-2.5 text-sm text-[#5C493C]">
+              <li><Link to="/shop" className="hover:text-[#B58938] transition-colors">All Fabrics</Link></li>
+              <li><Link to="/track-order" className="hover:text-[#B58938] transition-colors">Track Parcel</Link></li>
+              <li><Link to="/account" className="hover:text-[#B58938] transition-colors">My Account</Link></li>
+              <li><Link to="/about" className="hover:text-[#B58938] transition-colors">Our Heritage</Link></li>
+              <li><Link to="/contact" className="hover:text-[#B58938] transition-colors">Showroom &amp; Inquiries</Link></li>
+              <li><Link to="/admin/login" className="hover:text-[#B58938] transition-colors">Admin Portal</Link></li>
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h4 className="font-serif-display text-base font-semibold text-white mb-4">
-              Visit Our Showroom
+          {/* Showroom */}
+          <div className="lg:col-span-3">
+            <h4 className="font-serif-display text-lg font-semibold text-[#382920] mb-4">
+              Karachi Atelier
             </h4>
-            <ul className="space-y-3 text-sm text-[#D6C8B8]">
+            <ul className="space-y-3 text-sm text-[#5C493C]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-[#B58938] shrink-0 mt-1" />
                 <span>{contact.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                <Phone className="w-4 h-4 text-[#B58938] shrink-0" />
                 <span>{contact.phone}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <MessageCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                <MessageCircle className="w-4 h-4 text-[#B58938] shrink-0" />
                 <span>WhatsApp: {contact.whatsapp}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                <Mail className="w-4 h-4 text-[#B58938] shrink-0" />
                 <span>{contact.email}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#4A3528] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B9A896]">
+        <div className="mt-12 pt-6 border-t border-[#DFD2BE] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7D6A5B]">
           <p>&copy; {new Date().getFullYear()} Zari &amp; Loom Textile House. All rights reserved.</p>
-          <p>Prices listed in Pakistani Rupees (PKR) per meter. Cash on Delivery Nationwide.</p>
+          <p>All prices in Pakistani Rupees (PKR) per meter &bull; Cash on Delivery Nationwide.</p>
         </div>
       </div>
     </footer>

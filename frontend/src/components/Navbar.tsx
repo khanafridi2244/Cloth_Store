@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   Search,
   ShoppingBag,
@@ -9,6 +9,7 @@ import {
   ChevronDown,
   Heart,
   PackageSearch,
+  Sparkles,
 } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
@@ -16,11 +17,13 @@ import api from "../api/client";
 import type { Category } from "../types";
 
 export const Navbar: React.FC = () => {
-  const { itemCount } = useCart();
+  const { itemCount, totalMeters } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [categories, setCategories] = useState<Category[]>([]);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [catDropdown, setCatDropdown] = useState(false);
@@ -36,51 +39,68 @@ export const Navbar: React.FC = () => {
     e.preventDefault();
     if (searchQuery.trim()) {
       navigate(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
-      setMobileOpen(false);
     } else {
       navigate("/shop");
     }
+    setSearchOpen(false);
+    setMobileOpen(false);
   };
 
+  const isActive = (path: string) =>
+    location.pathname === path ? "text-[#B58938]" : "text-[#382920]";
+
   return (
-    <header className="sticky top-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#E6DDD0]">
-      {/* Announcement Bar */}
-      <div className="bg-[#2C1E16] text-[#FAF7F2] text-xs py-2 px-4 text-center tracking-wide">
-        <span>Complimentary Cash on Delivery across Pakistan on orders above Rs. 5,000</span>
-        <span className="mx-2 text-[#D4AF37]">|</span>
-        <Link to="/track-order" className="underline hover:text-[#D4AF37] transition-colors">
-          Track Your Order
-        </Link>
+    <header className="sticky top-0 z-50 bg-[#FBF9F5]/95 backdrop-blur-md border-b border-[#E5DAC9]">
+      {/* Delicate Warm Cream Top Atelier Ribbon */}
+      <div className="bg-[#F2ECE1] text-[#5C493C] text-[11px] sm:text-xs py-2 px-4 border-b border-[#E5DAC9]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          <span className="hidden sm:inline tracking-wide">
+            Cut Fresh From The Bolt &bull; Priced Per Meter in PKR
+          </span>
+          <span className="mx-auto sm:mx-0 font-medium text-[#382920] flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#B58938]" />
+            Complimentary Cash on Delivery across Pakistan over Rs. 5,000
+          </span>
+          <Link
+            to="/track-order"
+            className="hidden sm:inline-flex items-center gap-1 font-semibold text-[#382920] hover:text-[#B58938] transition-colors"
+          >
+            Track Parcel
+          </Link>
+        </div>
       </div>
 
-      {/* Main Nav */}
+      {/* Main Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 shrink-0 group">
-            <div className="w-10 h-10 rounded-full bg-[#2C1E16] text-[#D4AF37] flex items-center justify-center font-serif-display text-lg font-bold tracking-wider border border-[#B8860B]/40">
-              ZL
+          {/* Editorial Brand Mark */}
+          <Link to="/" className="flex items-center gap-3.5 shrink-0 group">
+            <div className="w-11 h-11 rounded-full bg-[#F6F1E7] border border-[#C9A45C] flex items-center justify-center font-serif-display text-lg font-bold text-[#382920] group-hover:bg-[#382920] group-hover:text-[#FBF9F5] transition-colors">
+              Z&amp;L
             </div>
             <div>
-              <span className="font-serif-display text-xl sm:text-2xl font-semibold tracking-tight text-[#2C1E16] block leading-none">
+              <span className="font-serif-display text-2xl font-semibold tracking-tight text-[#382920] block leading-none">
                 Zari &amp; Loom
               </span>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#B8860B] font-semibold">
-                Pakistani Textile House
+              <span className="text-[10px] uppercase tracking-[0.26em] text-[#B58938] font-semibold mt-0.5 block">
+                Heritage Textile Atelier
               </span>
             </div>
           </Link>
 
-          {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#2C1E16]">
-            <Link to="/" className="hover:text-[#B8860B] transition-colors">
+          {/* Center Editorial Nav Links */}
+          <nav className="hidden lg:flex items-center gap-8 text-[13px] uppercase tracking-[0.12em] font-semibold">
+            <Link to="/" className={`${isActive("/")} hover:text-[#B58938] transition-colors`}>
               Home
             </Link>
-            <Link to="/shop" className="hover:text-[#B8860B] transition-colors">
-              Shop
+            <Link
+              to="/shop"
+              className={`${isActive("/shop")} hover:text-[#B58938] transition-colors`}
+            >
+              Shop Fabrics
             </Link>
 
-            {/* Categories Dropdown */}
+            {/* Mega Menu */}
             <div
               className="relative"
               onMouseEnter={() => setCatDropdown(true)}
@@ -89,32 +109,42 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate("/shop")}
-                className="flex items-center gap-1 hover:text-[#B8860B] transition-colors py-2"
+                className="flex items-center gap-1 text-[#382920] hover:text-[#B58938] transition-colors py-3 uppercase tracking-[0.12em]"
               >
-                Categories <ChevronDown className="w-4 h-4" />
+                Weaves <ChevronDown className="w-3.5 h-3.5" />
               </button>
               {catDropdown && (
-                <div className="absolute left-0 top-full w-[520px] bg-white border border-[#E6DDD0] shadow-xl rounded-xl p-5 grid grid-cols-2 gap-4 z-50">
+                <div className="absolute left-1/2 -translate-x-1/2 top-full w-[640px] bg-[#FFFFFF] border border-[#E5DAC9] shadow-2xl rounded-2xl p-6 grid grid-cols-2 gap-5 z-50 normal-case tracking-normal">
                   {categories.map((cat) => (
-                    <div key={cat._id} className="space-y-1">
-                      <Link
-                        to={`/category/${cat.slug}`}
-                        onClick={() => setCatDropdown(false)}
-                        className="font-serif-display font-semibold text-[#2C1E16] hover:text-[#B8860B] block text-sm"
-                      >
-                        {cat.name}
-                      </Link>
-                      <div className="flex flex-wrap gap-x-2 gap-y-0.5">
-                        {cat.subcategories.slice(0, 4).map((sub) => (
-                          <Link
-                            key={sub.slug}
-                            to={`/category/${cat.slug}?subcategory=${encodeURIComponent(sub.name)}`}
-                            onClick={() => setCatDropdown(false)}
-                            className="text-xs text-[#6E5D53] hover:text-[#2C1E16]"
-                          >
-                            {sub.name}
-                          </Link>
-                        ))}
+                    <div
+                      key={cat._id}
+                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FBF9F5] transition-colors"
+                    >
+                      <img
+                        src={cat.image || "/images/fabrics/cotton-ivory.jpg"}
+                        alt={cat.name}
+                        className="w-12 h-12 rounded-lg object-cover border border-[#E5DAC9] shrink-0"
+                      />
+                      <div className="space-y-1">
+                        <Link
+                          to={`/category/${cat.slug}`}
+                          onClick={() => setCatDropdown(false)}
+                          className="font-serif-display text-base font-semibold text-[#382920] hover:text-[#B58938] block"
+                        >
+                          {cat.name}
+                        </Link>
+                        <div className="flex flex-wrap gap-x-2 gap-y-0.5">
+                          {cat.subcategories.slice(0, 4).map((sub) => (
+                            <Link
+                              key={sub.slug}
+                              to={`/category/${cat.slug}?subcategory=${encodeURIComponent(sub.name)}`}
+                              onClick={() => setCatDropdown(false)}
+                              className="text-[11px] text-[#7D6A5B] hover:text-[#382920]"
+                            >
+                              {sub.name}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -122,126 +152,145 @@ export const Navbar: React.FC = () => {
               )}
             </div>
 
-            <Link to="/about" className="hover:text-[#B8860B] transition-colors">
-              About Us
+            <Link
+              to="/about"
+              className={`${isActive("/about")} hover:text-[#B58938] transition-colors`}
+            >
+              Our Craft
             </Link>
-            <Link to="/contact" className="hover:text-[#B8860B] transition-colors">
+            <Link
+              to="/contact"
+              className={`${isActive("/contact")} hover:text-[#B58938] transition-colors`}
+            >
               Contact
             </Link>
           </nav>
 
-          {/* Search Bar (Desktop) */}
-          <form onSubmit={handleSearch} className="hidden md:flex items-center relative flex-1 max-w-xs">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search lawn, silk, cotton..."
-              className="w-full pl-4 pr-10 py-2 text-sm bg-[#FAF7F2] border border-[#E6DDD0] rounded-full focus:outline-none focus:border-[#B8860B] text-[#2C1E16] placeholder-[#6E5D53]/70"
-            />
+          {/* Right Utility Actions */}
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
-              type="submit"
+              type="button"
+              onClick={() => setSearchOpen(!searchOpen)}
               aria-label="Search fabrics"
-              className="absolute right-3 text-[#6E5D53] hover:text-[#B8860B]"
+              className="p-2.5 rounded-full text-[#382920] hover:bg-[#F2ECE1] transition-colors"
             >
-              <Search className="w-4 h-4" />
+              <Search className="w-[18px] h-[18px]" />
             </button>
-          </form>
 
-          {/* Actions */}
-          <div className="flex items-center gap-3 sm:gap-4">
             <Link
               to="/track-order"
               title="Track Order"
-              className="hidden sm:flex p-2 text-[#2C1E16] hover:text-[#B8860B] transition-colors"
+              className="hidden sm:flex p-2.5 rounded-full text-[#382920] hover:bg-[#F2ECE1] transition-colors"
             >
-              <PackageSearch className="w-5 h-5" />
+              <PackageSearch className="w-[18px] h-[18px]" />
             </Link>
 
             <Link
               to={user ? "/account?tab=wishlist" : "/login"}
-              title="Wishlist"
-              className="hidden sm:flex p-2 text-[#2C1E16] hover:text-[#B8860B] transition-colors"
+              title="Saved Wishlist"
+              className="hidden sm:flex p-2.5 rounded-full text-[#382920] hover:bg-[#F2ECE1] transition-colors"
             >
-              <Heart className="w-5 h-5" />
+              <Heart className="w-[18px] h-[18px]" />
             </Link>
 
             <Link
               to={user ? "/account" : "/login"}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E6DDD0] hover:border-[#B8860B] text-sm font-medium text-[#2C1E16] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#E5DAC9] bg-white hover:border-[#B58938] text-xs font-semibold text-[#382920] transition-colors"
             >
-              <User className="w-4 h-4 text-[#B8860B]" />
-              <span className="hidden sm:inline">
-                {user ? user.name.split(" ")[0] : "My Account"}
-              </span>
+              <User className="w-3.5 h-3.5 text-[#B58938]" />
+              <span>{user ? user.name.split(" ")[0] : "Account"}</span>
             </Link>
 
             <Link
               to="/cart"
-              className="relative flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#2C1E16] text-[#FAF7F2] hover:bg-[#4A3528] transition-colors text-sm font-medium"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#382920] text-[#FBF9F5] hover:bg-[#5C493C] transition-colors text-xs font-semibold"
             >
-              <ShoppingBag className="w-4 h-4 text-[#D4AF37]" />
-              <span className="hidden sm:inline">Cart</span>
+              <ShoppingBag className="w-3.5 h-3.5 text-[#C9A45C]" />
+              <span>
+                {itemCount > 0 ? `${totalMeters}m` : "Bag"}
+              </span>
               {itemCount > 0 && (
-                <span className="ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-[#B8860B] text-white">
+                <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-[#B58938] text-white">
                   {itemCount}
                 </span>
               )}
             </Link>
 
-            {/* Mobile Toggle */}
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 text-[#2C1E16]"
+              className="lg:hidden p-2 text-[#382920]"
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
+
+        {/* Expandable Search Bar */}
+        {searchOpen && (
+          <div className="pb-4 pt-1 border-t border-[#E5DAC9]">
+            <form onSubmit={handleSearch} className="max-w-2xl mx-auto relative flex items-center">
+              <Search className="w-4 h-4 text-[#7D6A5B] absolute left-4" />
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search by fabric name, weave (e.g. Banarsi, Khaddar, Organza, Egyptian Cotton)..."
+                className="w-full pl-11 pr-28 py-3 text-sm bg-white border border-[#E5DAC9] rounded-full focus:outline-none focus:border-[#B58938] text-[#382920]"
+              />
+              <button
+                type="submit"
+                className="absolute right-1.5 px-5 py-1.5 rounded-full bg-[#382920] text-[#FBF9F5] text-xs font-semibold hover:bg-[#B58938] transition-colors"
+              >
+                Search
+              </button>
+            </form>
+          </div>
+        )}
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#FAF7F2] border-t border-[#E6DDD0] px-4 py-5 space-y-4">
+        <div className="lg:hidden bg-[#FBF9F5] border-t border-[#E5DAC9] px-4 py-5 space-y-4">
           <form onSubmit={handleSearch} className="flex items-center relative">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search fabrics by name or type..."
-              className="w-full pl-4 pr-10 py-2.5 text-sm bg-white border border-[#E6DDD0] rounded-lg focus:outline-none focus:border-[#B8860B]"
+              placeholder="Search fabrics..."
+              className="w-full pl-4 pr-10 py-2.5 text-sm bg-white border border-[#E5DAC9] rounded-full"
             />
-            <button type="submit" className="absolute right-3 text-[#6E5D53]">
+            <button type="submit" className="absolute right-3.5 text-[#7D6A5B]">
               <Search className="w-4 h-4" />
             </button>
           </form>
 
           <div className="grid grid-cols-2 gap-2 text-sm font-medium">
-            <Link to="/" onClick={() => setMobileOpen(false)} className="py-2 px-3 bg-white rounded-lg border border-[#E6DDD0]">
+            <Link to="/" onClick={() => setMobileOpen(false)} className="py-2.5 px-3.5 bg-white rounded-xl border border-[#E5DAC9]">
               Home
             </Link>
-            <Link to="/shop" onClick={() => setMobileOpen(false)} className="py-2 px-3 bg-white rounded-lg border border-[#E6DDD0]">
-              Shop All
+            <Link to="/shop" onClick={() => setMobileOpen(false)} className="py-2.5 px-3.5 bg-white rounded-xl border border-[#E5DAC9]">
+              Shop Fabrics
             </Link>
-            <Link to="/about" onClick={() => setMobileOpen(false)} className="py-2 px-3 bg-white rounded-lg border border-[#E6DDD0]">
-              About Us
+            <Link to="/about" onClick={() => setMobileOpen(false)} className="py-2.5 px-3.5 bg-white rounded-xl border border-[#E5DAC9]">
+              Our Craft
             </Link>
-            <Link to="/contact" onClick={() => setMobileOpen(false)} className="py-2 px-3 bg-white rounded-lg border border-[#E6DDD0]">
+            <Link to="/contact" onClick={() => setMobileOpen(false)} className="py-2.5 px-3.5 bg-white rounded-xl border border-[#E5DAC9]">
               Contact
             </Link>
-            <Link to="/track-order" onClick={() => setMobileOpen(false)} className="py-2 px-3 bg-white rounded-lg border border-[#E6DDD0]">
+            <Link to="/track-order" onClick={() => setMobileOpen(false)} className="py-2.5 px-3.5 bg-white rounded-xl border border-[#E5DAC9]">
               Track Order
             </Link>
-            <Link to={user ? "/account" : "/login"} onClick={() => setMobileOpen(false)} className="py-2 px-3 bg-white rounded-lg border border-[#E6DDD0]">
+            <Link to={user ? "/account" : "/login"} onClick={() => setMobileOpen(false)} className="py-2.5 px-3.5 bg-white rounded-xl border border-[#E5DAC9]">
               My Account
             </Link>
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#6E5D53] mb-2">
-              Fabric Categories
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#7D6A5B] mb-2">
+              Browse By Weave
             </p>
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
@@ -249,7 +298,7 @@ export const Navbar: React.FC = () => {
                   key={cat._id}
                   to={`/category/${cat.slug}`}
                   onClick={() => setMobileOpen(false)}
-                  className="text-xs px-3 py-1.5 bg-white border border-[#E6DDD0] rounded-full text-[#2C1E16]"
+                  className="text-xs px-3 py-1.5 bg-white border border-[#E5DAC9] rounded-full text-[#382920]"
                 >
                   {cat.name}
                 </Link>
