@@ -1,76 +1,59 @@
-# Brothers Clothes — Catalog Website
+# Brother Fabrics — Full-Stack Textile E-Commerce Platform
 
-A full-stack catalog website for **Brothers Clothes**, a premium unstitched fabric store located at Zangali Nehar, Kohat Road, Peshawar. Customers can browse the store's full fabric collection from home, explore color variants, and contact the store directly via WhatsApp. The store owner manages all products through a secure admin dashboard.
-
-> **No cart, no checkout, no online payment** — this is a catalog site. Customers browse online and buy in-store or via WhatsApp.
+A modern, full-stack MERN e-commerce platform for **Brother Fabrics**, a Pakistani textile house offering unstitched fabrics **by the meter in Pakistani Rupees (PKR)**. Customers can explore 10 fabric categories, compare weaves and colors, calculate exact meterage totals, place Cash on Delivery or Bank Transfer orders, and track parcels, while the store owner manages inventory, orders, customers, and storefront content through a comprehensive Admin Dashboard.
 
 ---
 
 ## Screenshots
 
-### Home Page — Hero Banner
-<img width="1871" height="717" alt="1" src="https://github.com/user-attachments/assets/ffd692af-7044-4d60-931b-ac01db6a7ce7" />
+### Home Page — Atelier Hero & Loom Ribbon
+![Brother Fabrics Home Page](docs/screenshots/home.png)
 
+### Our Craft — Heritage & Quality Standards
+![Brother Fabrics About Page](docs/screenshots/about.png)
 
-### New Arrivals
-<img width="1773" height="912" alt="2" src="https://github.com/user-attachments/assets/ebda2983-7641-4d55-b195-967b0cec3b52" />
+### Contact & Karachi Showroom
+![Brother Fabrics Contact Page](docs/screenshots/contact.png)
 
+### Order Tracking
+![Brother Fabrics Order Tracking](docs/screenshots/track-order.png)
 
-### Men Collection
-<img width="1695" height="646" alt="7" src="https://github.com/user-attachments/assets/e696f5de-eaaa-4f31-ad83-8f9cfb49934f" />
-
-
-### Women Collection
-<img width="1750" height="588" alt="8" src="https://github.com/user-attachments/assets/fbe19066-3f65-46e1-9244-102d374114ef" />
-
-
-### Product Colors Page
-<img width="1773" height="580" alt="3" src="https://github.com/user-attachments/assets/96cde4b0-4a1a-4c65-ae7f-ed00c1892d48" />
-
-### Product Detail Page
-<img width="1350" height="798" alt="4" src="https://github.com/user-attachments/assets/b0bd3f67-9964-4f23-b05c-88223480fd38" />
-
-
-### Brands We Carry
-<img width="1585" height="320" alt="6" src="https://github.com/user-attachments/assets/0cb3381a-85e2-40de-9766-5bca25227177" />
-
-
-### About Us
-<img width="1628" height="680" alt="5" src="https://github.com/user-attachments/assets/c11a21c5-2fd2-4caa-83a8-1d58ff15bd8e" />
-
-
-
-### Contact Page
-<img width="1851" height="857" alt="9" src="https://github.com/user-attachments/assets/798f32ce-7049-421f-b4df-fe57ada36c48" />
-
-### Footer
-<img width="1903" height="401" alt="00" src="https://github.com/user-attachments/assets/14493328-0b9f-444e-a5a8-6012fe8e93ed" />
-
-
+### Admin Portal Login
+![Brother Fabrics Admin Login](docs/screenshots/admin-login.png)
 
 ---
 
-## Features
+## Key Features
 
-### Public (Customers)
-- Browse all products in a clean grid layout
-- Filter by category: **Men**, **Women**, **Kids**
-- View **New Arrivals** on the home page
-- Click a product to see all available **color variants**
-- Click a color to see the **full detail page** (image, price, description, sizes)
-- **WhatsApp button** on every product detail page for direct inquiry
-- **Contact page** with store address, phone, and embedded Google Map
-- **Dark/Light mode** toggle in the navbar
-- **Brands We Carry** section showcasing stocked brands
-- **About Us** section with store description
+### Customer Storefront
+- **Light-Theme Atelier Design**: Ivory (`#FBF9F5`), cream (`#F6F1E7`), warm beige (`#F2ECE1`), soft brown (`#382920`), and antique gold (`#B58938`) with `Cormorant Garamond` and `Plus Jakarta Sans` typography.
+- **10 Complete Fabric Categories & Subcategories**:
+  - **Cotton**: Premium Cotton, Egyptian Cotton, Poplin, Cambric, Printed Cotton, Plain Cotton
+  - **Lawn**: Printed Lawn, Embroidered Lawn, Digital Printed Lawn, Premium Lawn
+  - **Silk**: Pure Silk, Raw Silk, Korean Silk, Banarsi Silk, Chiffon Silk, Organza Silk
+  - **Chiffon**: Plain, Printed, Embroidered Chiffon
+  - **Khaddar**: Cotton Khaddar, Linen Khaddar, Winter Khaddar
+  - **Linen**: Pure Linen, Cotton Linen, Printed Linen
+  - **Velvet**: Plain Velvet, Embroidered Velvet
+  - **Organza**: Plain, Embroidered, Premium Organza
+  - **Georgette**: Plain, Printed, Embroidered Georgette
+  - **Other Fabrics**: Jacquard, Denim, Polyester, Marina, Wool, Net, Wash & Wear
+- **Dynamic Homepage Merchandising**:
+  - **Featured Fabrics**: Handpicked by the admin.
+  - **Best Sellers**: Automatically ranked from actual order sales data.
+  - **New Arrivals**: Automatically sorted by product creation date.
+- **Per-Meter Shopping Experience**:
+  - Interactive color swatch previews on product cards and detail pages.
+  - Live meterage selector (`1m`, `2.5m`, `3m`, `4m`, `5m`, `7m`, or custom `0.5m` increments) with instant PKR price calculation.
+  - Shopping Cart, Wishlist, Cash on Delivery (COD) & Bank Transfer checkout, and live Order Tracking (`/track-order`).
+- **Customer Accounts**: Registration, JWT login, password reset, saved delivery addresses, order history, and wishlist management.
 
-### Admin (Store Owner)
-- Secure login with email and password (JWT protected)
-- **Add products** with multiple color variants (each color has its own image)
-- **Edit products** — update details or add/remove colors
-- **Delete products**
-- **Mark/unmark** products as New Arrivals
-- All product images hosted on **Cloudinary** CDN
+### Admin Dashboard
+- **Business Overview & Analytics**: Total revenue, orders, customers, active products, low-stock alerts (`<= 25m`), recent orders, and Recharts monthly revenue & category charts.
+- **Product & Inventory Management**: Add/edit/delete fabrics, multi-image Cloudinary uploads, per-meter PKR pricing & discounts, color variants, stock meters, and one-click **Featured** toggle.
+- **Category & Subcategory Management**: Create, edit, and delete fabric categories and subcategories.
+- **Order & Customer Management**: Update order statuses (`Pending`, `Processing`, `Shipped`, `Delivered`, `Cancelled`, `Returned`) with automatic stock restoration, inspect customer order history, and manage account status.
+- **Storefront & Marketing**: Manage homepage hero banners, promotional offers, customer reviews, newsletter subscribers, and contact inquiries.
 
 ---
 
@@ -78,182 +61,89 @@ A full-stack catalog website for **Brothers Clothes**, a premium unstitched fabr
 
 | Layer | Technology |
 |---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4 |
+| Icons & Charts | Lucide React, Recharts |
+| Backend | Node.js, Express 5 (ES Modules) |
 | Database | MongoDB Atlas + Mongoose |
-| Backend | Node.js + Express (ES Modules) |
 | Authentication | JWT + bcryptjs |
-| Image Storage | Cloudinary + Multer |
-| Frontend | React (Vite) + Tailwind CSS |
-| Routing | React Router v6 |
-| HTTP Client | Axios |
+| Media Storage | Cloudinary + Multer |
 
 ---
 
 ## Project Structure
 
-```
+```text
 Cloth Store/
 ├── backend/
 │   ├── config/
-│   │   ├── db.js               # MongoDB connection
-│   │   └── cloudinary.config.js # Cloudinary setup
+│   │   ├── cloudinary.config.js
+│   │   └── db.js
 │   ├── controllers/
 │   │   ├── admin.controller.js
-│   │   └── product.controller.js
+│   │   ├── auth.controller.js
+│   │   ├── category.controller.js
+│   │   ├── order.controller.js
+│   │   ├── product.controller.js
+│   │   └── site.controller.js
 │   ├── middlewares/
-│   │   ├── auth.middleware.js   # JWT verification
-│   │   └── upload.middleware.js # Multer + Cloudinary
+│   │   ├── auth.middleware.js
+│   │   └── upload.middleware.js
 │   ├── models/
 │   │   ├── Admin.model.js
-│   │   └── Product.model.js
+│   │   ├── Category.model.js
+│   │   ├── ContactMessage.model.js
+│   │   ├── Newsletter.model.js
+│   │   ├── Order.model.js
+│   │   ├── Product.model.js
+│   │   ├── Review.model.js
+│   │   ├── SiteSettings.model.js
+│   │   └── User.model.js
 │   ├── routes/
 │   │   ├── admin.routes.js
-│   │   └── product.routes.js
+│   │   ├── auth.routes.js
+│   │   ├── category.routes.js
+│   │   ├── order.routes.js
+│   │   ├── product.routes.js
+│   │   └── site.routes.js
 │   ├── scripts/
-│   │   └── seedAdmin.script.js # One-time admin setup
-│   ├── server.js
-│   └── .env.sample
+│   │   └── seedStore.js
+│   └── server.js
+├── docs/
+│   └── screenshots/
 └── frontend/
-    ├── src/
-    │   ├── api/
-    │   │   ├── axios.js
-    │   │   ├── auth.js
-    │   │   └── products.js
-    │   ├── assets/
-    │   │   └── images/         # Hero images, brand logos
-    │   ├── components/
-    │   │   ├── Navbar.jsx
-    │   │   ├── Footer.jsx
-    │   │   ├── ProductCard.jsx
-    │   │   ├── ProtectedRoute.jsx
-    │   │   ├── AboutSection.jsx
-    │   │   └── BrandsSection.jsx
-    │   ├── context/
-    │   │   └── AuthContext.jsx
-    │   ├── hooks/
-    │   │   └── useDarkMode.js
-    │   ├── pages/
-    │   │   ├── Home.jsx
-    │   │   ├── Catalog.jsx
-    │   │   ├── ProductColors.jsx
-    │   │   ├── ProductDetail.jsx
-    │   │   ├── Contact.jsx
-    │   │   ├── AdminLogin.jsx
-    │   │   ├── AdminDashboard.jsx
-    │   │   ├── AdminAddProduct.jsx
-    │   │   └── AdminEditProduct.jsx
-    │   ├── App.jsx
-    │   └── index.css
-    └── .env.sample
+    ├── public/images/fabrics/
+    └── src/
+        ├── api/client.ts
+        ├── components/
+        ├── context/
+        ├── pages/
+        ├── types/index.ts
+        ├── utils/format.ts
+        ├── App.tsx
+        └── index.css
 ```
 
 ---
 
 ## Getting Started
 
-### Prerequisites
-- Node.js v18+
-- MongoDB Atlas account
-- Cloudinary account
-
-### Backend Setup
-
+### 1. Backend Setup
 ```bash
 cd backend
 cp .env.sample .env
-```
-
-Fill in your `.env`:
-```
-MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/brothers-clothes
-JWT_SECRET=your_secret_key
-PORT=5000
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-```
-
-```bash
+# Add MONGO_URI, JWT_SECRET, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
 npm install
+npm run seed   # Populates 10 fabric categories, 15 fabrics, sample customer, orders & settings
 npm run dev
 ```
 
-Health check: `GET http://localhost:5000/api/health`
-
-### Create Admin Account (one time only)
-
-```bash
-node scripts/seedAdmin.script.js
-```
-
-### Frontend Setup
-
+### 2. Frontend Setup
 ```bash
 cd frontend
-cp .env.sample .env
-```
-
-Fill in your `.env`:
-```
-VITE_API_URL=http://localhost:5000/api
-```
-
-```bash
 npm install
 npm run dev
 ```
 
-Frontend runs at: `http://localhost:5173`
-
----
-
-## API Endpoints
-
-### Auth
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | /api/admin/login | Public | Admin login |
-| GET | /api/admin/me | Admin | Get logged-in admin |
-| POST | /api/admin/upload | Admin | Upload single image |
-
-### Products
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| GET | /api/products | Public | List all (supports ?category= and ?newArrival=) |
-| GET | /api/products/:id | Public | Get single product |
-| POST | /api/products | Admin | Create product |
-| PUT | /api/products/:id | Admin | Update product |
-| DELETE | /api/products/:id | Admin | Delete product |
-
----
-
-## Pages & Routes
-
-| Route | Page | Access |
-|---|---|---|
-| / | Home (hero + new arrivals) | Public |
-| /catalog | All products with filters | Public |
-| /colors/:id | Color variants for a product | Public |
-| /product/:id/color/:colorIndex | Product detail | Public |
-| /contact | Store location + WhatsApp | Public |
-| /admin/login | Admin login | Public |
-| /admin/dashboard | Manage products | Admin |
-| /admin/add | Add new product | Admin |
-| /admin/edit/:id | Edit product | Admin |
-
----
-
-## Store Information
-
-**Brothers Clothes**
-Zangali Nehar, Kohat Road, Peshawar
-WhatsApp: +92 312 0077482
-
----
-
-## Future Plans
-
-- WhatsApp Business API integration
-- Simple order form (no online payment)
-- Customer wishlist (local storage)
-- Basic traffic analytics for admin
-- Deploy on Vercel (frontend) + Render (backend)
+- **Storefront**: `http://localhost:5173`
+- **Admin Portal**: `http://localhost:5173/admin/login` (`owner@brothersclothes.com` / `changeme123`)
+- **Sample Customer**: `ayesha@brotherfabrics.pk` / `password123`
