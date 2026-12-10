@@ -145,5 +145,4 @@ npm run dev
 ```
 
 - **Storefront**: `http://localhost:5173`
-- **Admin Portal**: `http://localhost:5173/admin/login` (`owner@brothersclothes.com` / `changeme123`)
-- **Sample Customer**: `ayesha@brotherfabrics.pk` / `password123`
+
